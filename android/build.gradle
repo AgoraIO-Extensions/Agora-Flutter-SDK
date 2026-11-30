@@ -17,6 +17,13 @@ rootProject.allprojects {
     repositories {
         google()
         mavenCentral()
+        // Special Native SDK and Iris builds are hosted on Agora CDN.
+        maven {
+            url 'https://download.agora.io/maven'
+            content {
+                includeGroup 'io.agora.rtc'
+            }
+        }
     }
 }
 
