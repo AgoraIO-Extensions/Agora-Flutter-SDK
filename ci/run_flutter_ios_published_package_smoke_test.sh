@@ -39,5 +39,15 @@ ruby -e '
 
 pushd "${APP_DIR}"
 flutter pub get
+
+# Flutter creates the consumer Podfile after resolving the plugin dependency.
+# Special Native/Iris Pods need Agora's source as well as the public source.
+ruby -e '
+  path = ARGV.fetch(0)
+  content = File.read(path)
+  sources = "source '\''https://download.agora.io/cocoapods/'\''\nsource '\''https://cdn.cocoapods.org/'\''\n\n"
+  File.write(path, sources + content)
+' "${APP_DIR}/ios/Podfile"
+
 flutter build ios --simulator --no-codesign
 popd
