@@ -62,8 +62,7 @@ dependencies {
     // iris dependencies end
 
     // native dependencies start
-    api 'io.agora.rtc:full-sdk:4.6.4'
-    api 'io.agora.rtc:full-screen-sharing:4.6.4'
+    api 'io.agora.rtc:agora-special-full:4.6.4.2.LITE'
     // native dependencies end
   }
 }
