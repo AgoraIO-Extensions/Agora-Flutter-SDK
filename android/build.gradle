@@ -65,12 +65,12 @@ dependencies {
     api fileTree(dir: "libs", include: ["*.jar"])
   } else {
     // iris dependencies start
-    api 'io.agora.rtc:iris-rtc:4.5.3.9-build.1'
+    api 'io.agora.rtc:iris-rtc:4.5.3.10-build.3'
     // iris dependencies end
 
     // native dependencies start
-    api 'io.agora.rtc:agora-special-full:4.5.3.9'
-    api 'io.agora.rtc:full-screen-sharing:4.5.3.9'
+    api 'io.agora.rtc:agora-special-full:4.5.3.10'
+    api 'io.agora.rtc:full-screen-sharing:4.5.3.10'
     // native dependencies end
   }
 }

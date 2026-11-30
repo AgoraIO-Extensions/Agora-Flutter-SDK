@@ -3634,6 +3634,7 @@ const _$ConnectionChangedReasonTypeEnumMap = {
   ConnectionChangedReasonType.connectionChangedCertificationVeryfyFailure: 22,
   ConnectionChangedReasonType.connectionChangedStreamChannelNotAvailable: 23,
   ConnectionChangedReasonType.connectionChangedInconsistentAppid: 24,
+  ConnectionChangedReasonType.connectionChangedPcuExceeded: 25,
 };
 
 RtcEngineEventHandlerOnWlAccMessageJson

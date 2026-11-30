@@ -22,11 +22,11 @@ A new flutter plugin project.
     s.vendored_frameworks = 'libs/*.xcframework', 'libs/*.framework'
   else
     # iris dependencies start
-    s.dependency 'AgoraIrisRTC_macOS', '4.5.3.9-build.1'
+    s.dependency 'AgoraIrisRTC_macOS', '4.5.3.10-build.3'
     # iris dependencies end
 
     # native dependencies start
-    s.dependency 'AgoraRtcEngine_Special_macOS', '4.5.3.9'
+    s.dependency 'AgoraRtcEngine_Special_macOS', '4.5.3.10.1'
     # native dependencies end
   end
 

@@ -5035,6 +5035,10 @@ enum ConnectionChangedReasonType {
   /// @nodoc
   @JsonValue(24)
   connectionChangedInconsistentAppid,
+
+  /// @nodoc
+  @JsonValue(25)
+  connectionChangedPcuExceeded,
 }
 
 /// @nodoc
