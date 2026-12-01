@@ -11,9 +11,10 @@ rm -rf yarn.lock
 
 echo "nodeLinker: node-modules" >> .yarnrc.yml
 echo "enableImmutableInstalls: false" >> .yarnrc.yml
-yarn set version berry
+YARN_VERSION=$(node -p "require('./package.json').packageManager.replace(/^yarn@/, '')")
+yarn set version "$YARN_VERSION"
 # Yarn 4+ blocks git dependencies unless explicitly allowed (YN0080).
-# Must run after `yarn set version berry` so the active Yarn understands this key.
+# Select the configured Yarn version before using this key.
 cat >> .yarnrc.yml <<'EOF'
 approvedGitRepositories:
   - "ssh://git@github.com/AgoraIO-Extensions/terra.git"

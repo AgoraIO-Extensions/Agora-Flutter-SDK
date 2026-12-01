@@ -401,6 +401,7 @@ CameraCapturerConfiguration _$CameraCapturerConfigurationFromJson(
       format: json['format'] == null
           ? null
           : VideoFormat.fromJson(json['format'] as Map<String, dynamic>),
+      allowAutoMacroSwitching: json['allowAutoMacroSwitching'] as bool?,
     );
 
 Map<String, dynamic> _$CameraCapturerConfigurationToJson(
@@ -422,6 +423,7 @@ Map<String, dynamic> _$CameraCapturerConfigurationToJson(
   writeNotNull(
       'followEncodeDimensionRatio', instance.followEncodeDimensionRatio);
   writeNotNull('format', instance.format?.toJson());
+  writeNotNull('allowAutoMacroSwitching', instance.allowAutoMacroSwitching);
   return val;
 }
 

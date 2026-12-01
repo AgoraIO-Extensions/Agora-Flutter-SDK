@@ -815,6 +815,7 @@ void rtcEngineSmokeTestCases() {
         String configDeviceId = "hello";
         String configCameraId = "hello";
         bool configFollowEncodeDimensionRatio = true;
+        bool configAllowAutoMacroSwitching = true;
         CameraCapturerConfiguration config = CameraCapturerConfiguration(
           cameraDirection: configCameraDirection,
           cameraFocalLengthType: configCameraFocalLengthType,
@@ -822,6 +823,7 @@ void rtcEngineSmokeTestCases() {
           cameraId: configCameraId,
           followEncodeDimensionRatio: configFollowEncodeDimensionRatio,
           format: configFormat,
+          allowAutoMacroSwitching: configAllowAutoMacroSwitching,
         );
         await rtcEngine.enableMultiCamera(
           enabled: enabled,
@@ -5835,6 +5837,7 @@ void rtcEngineSmokeTestCases() {
         String configDeviceId = "hello";
         String configCameraId = "hello";
         bool configFollowEncodeDimensionRatio = true;
+        bool configAllowAutoMacroSwitching = true;
         CameraCapturerConfiguration config = CameraCapturerConfiguration(
           cameraDirection: configCameraDirection,
           cameraFocalLengthType: configCameraFocalLengthType,
@@ -5842,6 +5845,7 @@ void rtcEngineSmokeTestCases() {
           cameraId: configCameraId,
           followEncodeDimensionRatio: configFollowEncodeDimensionRatio,
           format: configFormat,
+          allowAutoMacroSwitching: configAllowAutoMacroSwitching,
         );
         await rtcEngine.setCameraCapturerConfiguration(
           config,
@@ -8406,6 +8410,7 @@ void rtcEngineSmokeTestCases() {
         String configDeviceId = "hello";
         String configCameraId = "hello";
         bool configFollowEncodeDimensionRatio = true;
+        bool configAllowAutoMacroSwitching = true;
         CameraCapturerConfiguration config = CameraCapturerConfiguration(
           cameraDirection: configCameraDirection,
           cameraFocalLengthType: configCameraFocalLengthType,
@@ -8413,6 +8418,7 @@ void rtcEngineSmokeTestCases() {
           cameraId: configCameraId,
           followEncodeDimensionRatio: configFollowEncodeDimensionRatio,
           format: configFormat,
+          allowAutoMacroSwitching: configAllowAutoMacroSwitching,
         );
         await rtcEngine.startCameraCapture(
           sourceType: sourceType,

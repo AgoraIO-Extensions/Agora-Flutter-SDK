@@ -1062,7 +1062,8 @@ class CameraCapturerConfiguration implements AgoraSerializable {
       this.deviceId,
       this.cameraId,
       this.followEncodeDimensionRatio,
-      this.format});
+      this.format,
+      this.allowAutoMacroSwitching});
 
   /// (Optional) Camera direction. See CameraDirection. This parameter is only applicable to Android and iOS platforms.
   @JsonKey(name: 'cameraDirection')
@@ -1096,6 +1097,10 @@ class CameraCapturerConfiguration implements AgoraSerializable {
   /// (Optional) Video frame format. See VideoFormat.
   @JsonKey(name: 'format')
   final VideoFormat? format;
+
+  /// @nodoc
+  @JsonKey(name: 'allowAutoMacroSwitching')
+  final bool? allowAutoMacroSwitching;
 
   /// @nodoc
   factory CameraCapturerConfiguration.fromJson(Map<String, dynamic> json) =>
