@@ -1,0 +1,31 @@
+name: Local access point example
+
+on:
+  pull_request:
+    paths:
+      - 'example/lib/examples/basic/local_access_point/**'
+      - 'example/lib/examples/basic/index.dart'
+      - 'example/test/local_access_point_test.dart'
+      - '.github/workflows/test_local_access_point_example.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: example
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.5'
+          cache: true
+      - run: flutter pub get
+      - name: Analyze the example and its tests
+        run: flutter analyze --no-fatal-infos lib/examples/basic/local_access_point test/local_access_point_test.dart
+      - name: Test AP configuration, callbacks and cleanup
+        run: flutter test test/local_access_point_test.dart
