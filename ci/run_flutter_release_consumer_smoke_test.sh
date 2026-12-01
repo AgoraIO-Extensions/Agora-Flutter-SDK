@@ -3,6 +3,8 @@
 set -euo pipefail
 set -x
 
+MY_PATH=$(cd "$(dirname "$0")" && pwd)
+
 : "${CONSUMER_PLATFORM:?CONSUMER_PLATFORM is required}"
 : "${PACKAGE_SOURCE:?PACKAGE_SOURCE is required}"
 : "${RELEASE_VERSION:?RELEASE_VERSION is required}"
@@ -66,13 +68,13 @@ cleanup() {
 }
 trap cleanup EXIT
 
-"${FLUTTER_BIN}" create --platforms="${CONSUMER_PLATFORM}" --org io.agora.smoke "${APP_DIR}"
-
 if [[ "${APPLE_DEPENDENCY_MANAGER}" == "swiftpm" ]]; then
   "${FLUTTER_BIN}" config --enable-swift-package-manager
 elif [[ "${APPLE_DEPENDENCY_MANAGER}" == "cocoapods" ]]; then
   "${FLUTTER_BIN}" config --no-enable-swift-package-manager
 fi
+
+"${FLUTTER_BIN}" create --platforms="${CONSUMER_PLATFORM}" --org io.agora.smoke "${APP_DIR}"
 
 if [[ "${CONSUMER_PLATFORM}" == "android" ]]; then
   if [[ -f "${APP_DIR}/android/build.gradle.kts" ]]; then
@@ -183,6 +185,10 @@ for attempt in $(seq 1 10); do
   sleep 30
 done
 
+if [[ -f "${CONSUMER_PLATFORM}/Podfile" ]]; then
+  ruby "${MY_PATH}/configure_cocoapods_sources.rb" "${CONSUMER_PLATFORM}/Podfile"
+fi
+
 if [[ "${CONSUMER_PLATFORM}" == "macos" ]]; then
   "${FLUTTER_BIN}" config --enable-macos-desktop
   "${FLUTTER_BIN}" build macos
@@ -195,6 +201,20 @@ elif [[ "${CONSUMER_PLATFORM}" == "web" ]]; then
   "${FLUTTER_BIN}" build web
 else
   "${FLUTTER_BIN}" build ios --simulator --no-codesign
+fi
+
+if [[ "${APPLE_DEPENDENCY_MANAGER}" == "swiftpm" ]]; then
+  package_swift="${CONSUMER_PLATFORM}/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage/Package.swift"
+  for plugin in "${PACKAGE_NAME}" iris_method_channel; do
+    grep -Fq ".package(name: \"${plugin}\"," "${package_swift}" || {
+      echo "::error::${plugin} is not integrated through SwiftPM"
+      exit 1
+    }
+    if [[ -f "${CONSUMER_PLATFORM}/Podfile.lock" ]] && grep -Fq "  - ${plugin} (" "${CONSUMER_PLATFORM}/Podfile.lock"; then
+      echo "::error::${plugin} unexpectedly fell back to CocoaPods"
+      exit 1
+    fi
+  done
 fi
 
 popd

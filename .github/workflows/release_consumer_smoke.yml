@@ -1,6 +1,12 @@
 name: 'Release Consumer Smoke'
 
 on:
+  pull_request:
+    paths:
+      - '.github/workflows/release_consumer_smoke.yml'
+      - 'ci/*consumer*'
+      - 'ci/*published_package_smoke_test.sh'
+      - 'ci/configure_cocoapods_sources.rb'
   workflow_dispatch:
     inputs:
       release_version:
@@ -21,8 +27,17 @@ on:
       - completed
 
 jobs:
+  checks:
+    name: Consumer smoke script checks
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ci/release_consumer_smoke_test.py
+
   prepare:
     name: 'Prepare Release Consumer Smoke'
+    if: ${{ github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     outputs:
       should_run: ${{ steps.metadata.outputs.should_run }}
@@ -30,6 +45,7 @@ jobs:
       release_type: ${{ steps.metadata.outputs.release_type }}
       git_url: ${{ steps.metadata.outputs.git_url }}
       run_pub: ${{ steps.metadata.outputs.run_pub }}
+      consumer_matrix: ${{ steps.matrix.outputs.matrix }}
     steps:
       - name: Resolve release metadata
         id: metadata
@@ -81,6 +97,38 @@ jobs:
             echo "run_pub=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Inspect released plugin capabilities
+        if: ${{ steps.metadata.outputs.should_run == 'true' }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.metadata.outputs.release_version }}
+          path: release-package
+          persist-credentials: false
+
+      - name: Select supported consumer builds
+        if: ${{ steps.metadata.outputs.should_run == 'true' }}
+        id: matrix
+        run: |
+          ruby -rjson -ryaml -e '
+            package_name = YAML.safe_load(File.read("release-package/pubspec.yaml")).fetch("name")
+            rows = [
+              {os: "ubuntu-latest", platform: "android", dependency_manager: "default"},
+              {os: "ubuntu-latest", platform: "web", dependency_manager: "default"},
+              {os: "windows-latest", platform: "windows", dependency_manager: "default"}
+            ]
+            %w[ios macos].each do |platform|
+              rows << {os: "macos-latest", platform: platform, dependency_manager: "cocoapods"}
+              if File.file?("release-package/#{platform}/#{package_name}/Package.swift")
+                rows << {os: "macos-latest", platform: platform, dependency_manager: "swiftpm"}
+              else
+                File.open(ENV.fetch("GITHUB_STEP_SUMMARY"), "a") do |file|
+                  file.puts "- #{platform} SwiftPM: not scheduled; released plugin has no Package.swift. CocoaPods remains covered."
+                end
+              end
+            end
+            File.open(ENV.fetch("GITHUB_OUTPUT"), "a") { |file| file.puts "matrix=#{JSON.generate({include: rows})}" }
+          '
+
   consumer_smoke_git:
     name: 'Consumer Smoke Test (git, ${{ matrix.platform }}, ${{ matrix.dependency_manager }})'
     runs-on: ${{ matrix.os }}
@@ -88,29 +136,7 @@ jobs:
     if: ${{ needs.prepare.outputs.should_run == 'true' }}
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            platform: android
-            dependency_manager: default
-          - os: ubuntu-latest
-            platform: web
-            dependency_manager: default
-          - os: macos-latest
-            platform: ios
-            dependency_manager: swiftpm
-          - os: macos-latest
-            platform: macos
-            dependency_manager: swiftpm
-          - os: macos-latest
-            platform: ios
-            dependency_manager: cocoapods
-          - os: macos-latest
-            platform: macos
-            dependency_manager: cocoapods
-          - os: windows-latest
-            platform: windows
-            dependency_manager: default
+      matrix: ${{ fromJSON(needs.prepare.outputs.consumer_matrix) }}
     steps:
       - name: Checkout repository 🛎️
         uses: actions/checkout@v4
@@ -146,29 +172,7 @@ jobs:
     if: ${{ needs.prepare.outputs.should_run == 'true' && needs.prepare.outputs.run_pub == 'true' }}
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            platform: android
-            dependency_manager: default
-          - os: ubuntu-latest
-            platform: web
-            dependency_manager: default
-          - os: macos-latest
-            platform: ios
-            dependency_manager: swiftpm
-          - os: macos-latest
-            platform: macos
-            dependency_manager: swiftpm
-          - os: macos-latest
-            platform: ios
-            dependency_manager: cocoapods
-          - os: macos-latest
-            platform: macos
-            dependency_manager: cocoapods
-          - os: windows-latest
-            platform: windows
-            dependency_manager: default
+      matrix: ${{ fromJSON(needs.prepare.outputs.consumer_matrix) }}
     steps:
       - name: Checkout repository 🛎️
         uses: actions/checkout@v4

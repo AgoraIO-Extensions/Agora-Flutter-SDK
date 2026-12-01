@@ -39,5 +39,8 @@ ruby -e '
 
 pushd "${APP_DIR}"
 flutter pub get
+if [[ -f ios/Podfile ]]; then
+  ruby "${MY_PATH}/configure_cocoapods_sources.rb" ios/Podfile
+fi
 flutter build ios --simulator --no-codesign
 popd
