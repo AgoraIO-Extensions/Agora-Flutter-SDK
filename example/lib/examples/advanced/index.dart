@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:agora_rtc_engine_example/components/config_override.dart';
 import 'package:agora_rtc_engine_example/examples/advanced/music_player/music_player.dart';
 import 'package:agora_rtc_engine_example/examples/advanced/picture_in_picture/picture_in_picture.dart';
 import 'package:agora_rtc_engine_example/examples/advanced/push_video_frame/push_video_frame.dart';
@@ -25,6 +26,7 @@ import 'audio_spectrum/audio_spectrum.dart';
 import 'channel_media_relay/channel_media_relay.dart';
 import 'device_manager/device_manager.dart';
 import 'enable_virtualbackground/enable_virtualbackground.dart';
+import 'get_parameters/get_parameters.dart';
 import 'join_multiple_channel/join_multiple_channel.dart';
 import 'media_player/media_player.dart';
 import 'media_recorder/media_recorder.dart';
@@ -41,6 +43,8 @@ import 'voice_changer/voice_changer.dart';
 /// Data source for advanced examples
 final advanced = [
   {'name': 'Advanced'},
+  if (!kIsWeb && ExampleConfigOverride().isInternalTesting)
+    {'name': 'GetParameters', 'widget': const GetParameters()},
   if (!kIsWeb)
     {'name': 'AudioEffectMixing', 'widget': const AudioEffectMixing()},
   if (!kIsWeb)
