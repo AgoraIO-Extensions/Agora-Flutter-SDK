@@ -69,16 +69,46 @@ void main() {
   });
 
   final values = <String, dynamic>{
+    'bool': true,
     'int': -7,
     'uint': 4000000000,
     'number': 1.5,
     'string': 'hello',
     'object': {'mode': 2, 'enabled': false},
+    'array': [1, 'two', false],
   };
   values.forEach((type, value) {
-    test('returns $type value', () async {
-      replyWith({'result': 0, 'value': value});
-      expect(await engine.getParameters('k', type), value);
+    test('writes and reads a value of type $type through iris', () async {
+      final key = 'qa.get_parameters.$type';
+      final parameters = {key: value};
+      var stored = <String, dynamic>{};
+      channel.reply = (call) {
+        final request = jsonDecode(call.params) as Map<String, dynamic>;
+        switch (call.funcName) {
+          case 'RtcEngine_setParameters_3a2037f':
+            stored = jsonDecode(request['parameters'] as String)
+                as Map<String, dynamic>;
+            expect(stored, parameters);
+            return CallApiResult(data: const {'result': 0}, irisReturnCode: 0);
+          case 'RtcEngine_getParameters':
+            expect(request, {'key': key, 'type': type});
+            return CallApiResult(
+              data: {'result': 0, 'value': stored[request['key']]},
+              irisReturnCode: 0,
+            );
+          default:
+            fail('Unexpected Iris call: ${call.funcName}');
+        }
+      };
+
+      await engine.setParameters(jsonEncode(parameters));
+      final actual = await engine.getParameters(key, type);
+      if (value is num) {
+        expect(actual.runtimeType, value.runtimeType);
+      }
+      expect(actual, value);
+      expect(channel.calls.map((call) => call.funcName),
+          ['RtcEngine_setParameters_3a2037f', 'RtcEngine_getParameters']);
     });
   });
 
