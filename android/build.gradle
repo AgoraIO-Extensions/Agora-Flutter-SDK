@@ -17,6 +17,7 @@ rootProject.allprojects {
     repositories {
         google()
         mavenCentral()
+        maven { url 'https://download.agora.io/maven' }
     }
 }
 
@@ -62,7 +63,8 @@ dependencies {
     // iris dependencies end
 
     // native dependencies start
-    api 'io.agora.rtc:agora-special-full:4.2.6.168'
+    api 'io.agora.rtc:agora-special-full:4.2.6.171.CSDTEST'
+    api 'io.agora.rtc:full-screen-sharing:4.2.6.171.CSDTEST'
     // native dependencies end
   }
 }
