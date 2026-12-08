@@ -13,6 +13,11 @@ on:
         required: false
         type: boolean
         default: true
+      force-publish-to-pub:
+        description: 'Compatibility input; forced pub.dev publication is unsupported on this branch'
+        required: false
+        type: boolean
+        default: false
 
   # Callable workflow - can be called by other workflows
   workflow_call:
@@ -26,6 +31,11 @@ on:
         required: false
         type: boolean
         default: true
+      force-publish-to-pub:
+        description: 'Compatibility input; forced pub.dev publication is unsupported on this branch'
+        required: false
+        type: boolean
+        default: false
     outputs:
       increment:
         description: 'The version that was released'
@@ -137,7 +147,49 @@ jobs:
           echo "release_type=$RELEASE_TYPE" >> $GITHUB_OUTPUT
           echo "is_prerelease=$IS_PRERELEASE" >> $GITHUB_OUTPUT
 
+      - name: Validate publication compatibility input
+        env:
+          FORCE_PUBLISH: ${{ inputs.force-publish-to-pub }}
+        run: |
+          if [ "$FORCE_PUBLISH" = "true" ]; then
+            echo "::error::Forced pub.dev publication is unsupported on this branch"
+            exit 1
+          fi
+
+      - name: Verify an existing special-version tag
+        id: existing_tag
+        if: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && steps.version_check.outputs.release_type == 'special' && steps.version_check.outputs.dry-run == 'false' }}
+        env:
+          RELEASE_VERSION: ${{ steps.version_check.outputs.version }}
+        run: |
+          set -euo pipefail
+          git check-ref-format "refs/tags/$RELEASE_VERSION"
+          echo "reused=false" >> "$GITHUB_OUTPUT"
+          if ! git show-ref --verify --quiet "refs/tags/$RELEASE_VERSION"; then
+            exit 0
+          fi
+          TAG_SHA=$(git rev-parse --verify "refs/tags/$RELEASE_VERSION^{commit}")
+          git merge-base --is-ancestor "$TAG_SHA" HEAD
+          # Only this release workflow may differ. SDK source, dependencies,
+          # generated files, demos, and all other configuration must be identical.
+          git diff --exit-code "$TAG_SHA" HEAD -- . ':(exclude).github/workflows/release.yml'
+          TAG_VERSION=$(git show "$TAG_SHA:pubspec.yaml" | sed -n 's/^version:[[:space:]]*//p' | tr -d '\r')
+          test "$TAG_VERSION" = "$RELEASE_VERSION"
+          REMOTE_TAGS=$(git ls-remote --exit-code origin "refs/tags/$RELEASE_VERSION" "refs/tags/$RELEASE_VERSION^{}")
+          REMOTE_SHA=$(printf '%s\n' "$REMOTE_TAGS" | awk '$2 ~ /\^\{\}$/ { print $1; found=1 } END { if (!found) exit 1 }') || REMOTE_SHA=$(printf '%s\n' "$REMOTE_TAGS" | awk 'NR == 1 {print $1}')
+          test "$REMOTE_SHA" = "$TAG_SHA"
+          echo "reused=true" >> "$GITHUB_OUTPUT"
+          echo "tag_sha=$TAG_SHA" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Existing special-version delivery verified"
+            echo "Version: $RELEASE_VERSION"
+            echo "Delivered commit: $TAG_SHA"
+            echo "Workflow commit: $GITHUB_SHA"
+            echo "Tag and SDK payload verified; no tag or release commit was written."
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Install release tools
+        if: ${{ steps.existing_tag.outputs.reused != 'true' }}
         run: |
           npm install -g release-it
           npm install -g release-it/bumper
@@ -149,7 +201,7 @@ jobs:
           git config user.email "${GITHUB_ACTOR}@users.noreply.github.com"
 
       - name: Create release commit and tag (triggered by manual/callable)
-        if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call' }}
+        if: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && steps.existing_tag.outputs.reused != 'true' }}
         run: |
           # Use auto-detected release type
           RELEASE_TYPE="${{ steps.version_check.outputs.release_type }}"
