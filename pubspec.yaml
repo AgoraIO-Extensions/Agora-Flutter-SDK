@@ -2,12 +2,13 @@ name: agora_rtc_engine
 description: >-
   Flutter plugin of Agora RTC SDK, allow you to simply integrate Agora Video
   Calling or Live Video Streaming to your app with just a few lines of code.
-version: 6.2.6-sp.426169.b.1
+version: 6.2.6-sp.426169.b.1.wasm4
 homepage: https://www.agora.io
 repository: https://github.com/AgoraIO-Extensions/Agora-Flutter-SDK/tree/main
+publish_to: none
 environment:
-  sdk: '>=2.17.0 <4.0.0'
-  flutter: '>=3.0.0'
+  sdk: '>=3.8.0 <4.0.0'
+  flutter: '>=3.32.0'
 dependencies:
   flutter:
     sdk: flutter
@@ -17,8 +18,11 @@ dependencies:
   ffi: '>=1.1.2'
   async: ^2.8.2
   meta: ^1.7.0
-  iris_method_channel: '>=2.2.0'
-  js: '>=0.6.3'
+  iris_method_channel: 
+    git: 
+      url: https://github.com/xx-deps/iris_method_channel_flutter
+      ref: 2.2.4-wasm
+  web: ^1.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
