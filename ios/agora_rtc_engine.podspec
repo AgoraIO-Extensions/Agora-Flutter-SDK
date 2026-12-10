@@ -28,7 +28,7 @@ Pod::Spec.new do |s|
     # iris dependencies end
 
   # native dependencies start
-    s.dependency 'AgoraRtcEngine_Special_iOS', '4.2.6.171'
+    s.dependency 'AgoraRtcEngine_Special_iOS', '4.2.6.171.OOPZ'
     # native dependencies end
   end
   

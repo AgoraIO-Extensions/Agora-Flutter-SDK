@@ -63,8 +63,8 @@ dependencies {
     // iris dependencies end
 
     // native dependencies start
-    api 'io.agora.rtc:agora-special-full:4.2.6.171.CSDTEST'
-    api 'io.agora.rtc:full-screen-sharing:4.2.6.171.CSDTEST'
+    api 'io.agora.rtc:agora-special-full:4.2.6.171'
+    api 'io.agora.rtc:full-screen-sharing:4.2.6.171'
     // native dependencies end
   }
 }
