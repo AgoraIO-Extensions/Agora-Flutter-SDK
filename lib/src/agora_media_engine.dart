@@ -245,4 +245,12 @@ abstract class MediaEngine {
   /// Returns
   /// When the method call succeeds, there is no return value; when fails, the AgoraRtcException exception is thrown. You need to catch the exception and handle it accordingly. See [Error Codes](https://docs.agora.io/en/video-calling/troubleshooting/error-codes) for details and resolution suggestions.
   void unregisterVideoEncodedFrameObserver(VideoEncodedFrameObserver observer);
+
+  /// Unregisters the face information observer.
+  ///
+  /// * [observer] Face information observer. See FaceInfoObserver.
+  ///
+  /// Returns
+  /// When the method call succeeds, there is no return value; when fails, the AgoraRtcException exception is thrown. You need to catch the exception and handle it accordingly.
+  void unregisterFaceInfoObserver(FaceInfoObserver observer);
 }
