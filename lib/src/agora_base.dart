@@ -5076,6 +5076,17 @@ enum LoopbackAudioTrackType {
   /// @nodoc
   @JsonValue(2)
   loopbackApplication,
+  ;
+
+  @Deprecated('Use loopbackSystem instead')
+  static const LoopbackAudioTrackType lookbackSystem = loopbackSystem;
+
+  @Deprecated('Use loopbackSystemExcludeSelf instead')
+  static const LoopbackAudioTrackType lookbackSystemExcludeSelf =
+      loopbackSystemExcludeSelf;
+
+  @Deprecated('Use loopbackApplication instead')
+  static const LoopbackAudioTrackType lookbackApplication = loopbackApplication;
 }
 
 /// @nodoc

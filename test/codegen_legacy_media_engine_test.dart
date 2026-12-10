@@ -132,4 +132,21 @@ void main() {
     expect(legacy.value(), 30);
     expect(LocalVideoStreamErrorExt.fromValue(30), same(corrected));
   });
+
+  test('legacy loopback enum names retain their values and JSON contract', () {
+    // ignore: deprecated_member_use_from_same_package
+    final legacy = [
+      LoopbackAudioTrackType.lookbackSystem,
+      LoopbackAudioTrackType.lookbackSystemExcludeSelf,
+      LoopbackAudioTrackType.lookbackApplication,
+    ];
+    expect(LoopbackAudioTrackType.values.length, 3);
+    for (var value = 0; value < legacy.length; value++) {
+      expect(legacy[value], same(LoopbackAudioTrackType.values[value]));
+      expect(legacy[value].value(), value);
+      expect(LoopbackAudioTrackTypeExt.fromValue(value), same(legacy[value]));
+      expect(LoopbackAudioTrackConfig(loopbackType: legacy[value]).toJson(),
+          {'loopbackType': value});
+    }
+  });
 }

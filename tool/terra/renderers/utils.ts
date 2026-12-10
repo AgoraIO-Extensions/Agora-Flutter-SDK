@@ -201,12 +201,30 @@ export function renderJsonSerializable(
 
 export function renderEnumJsonSerializable(enumz: Enumz) {
   let enumName = dartName(enumz);
-  const correctedName = "localVideoStreamReasonScreenCaptureDisplayDisconnected";
-  const legacyName = "localVideoStreamReasonScreenCaptureDisplayDiscnnected";
-  const needsLegacyAlias =
-    enumName === "LocalVideoStreamError" &&
-    enumz.enum_constants.some((it) => dartName(it) === correctedName) &&
-    !enumz.enum_constants.some((it) => dartName(it) === legacyName);
+  const legacyNames: Record<string, string> =
+    enumName === "LocalVideoStreamError"
+      ? {
+          localVideoStreamReasonScreenCaptureDisplayDiscnnected:
+            "localVideoStreamReasonScreenCaptureDisplayDisconnected",
+        }
+      : enumName === "LoopbackAudioTrackType"
+        ? {
+            lookbackSystem: "loopbackSystem",
+            lookbackSystemExcludeSelf: "loopbackSystemExcludeSelf",
+            lookbackApplication: "loopbackApplication",
+          }
+        : {};
+  const aliases = Object.entries(legacyNames)
+    .filter(
+      ([legacy, corrected]) =>
+        enumz.enum_constants.some((it) => dartName(it) === corrected) &&
+        !enumz.enum_constants.some((it) => dartName(it) === legacy),
+    )
+    .map(
+      ([legacy, corrected]) =>
+        `@Deprecated('Use ${corrected} instead')\n  static const ${enumName} ${legacy} = ${corrected};`,
+    )
+    .join("\n\n  ");
   return `
 @JsonEnum(alwaysCreate: true)
 enum ${enumName} {
@@ -218,9 +236,7 @@ enum ${enumName} {
     `;
     })
     .join("\n\n")}
-  ${needsLegacyAlias ? `;
-  @Deprecated('Use ${correctedName} instead')
-  static const ${enumName} ${legacyName} = ${correctedName};` : ""}
+  ${aliases ? `;\n  ${aliases}` : ""}
 }
 
 extension ${enumName}Ext on ${enumName} {
