@@ -28,7 +28,7 @@ on:
 
 jobs:
   gen_code:
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     steps:
       - name: Checkout target branch
         uses: actions/checkout@v4
@@ -66,7 +66,7 @@ jobs:
           branch: gen/${{ steps.prepare_target_branch.outputs.final_target_branch }}
           base: ${{ steps.prepare_target_branch.outputs.final_target_branch }}
           delete-branch: true
-          draft: true
+          draft: false
           title: "feat: generate code"
           body: |
             Generate code with the following content:
