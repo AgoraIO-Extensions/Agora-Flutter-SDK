@@ -28,7 +28,11 @@ on:
 
 jobs:
   gen_code:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
+    # Build the pinned Terra fix; the published 0.3.1 parser predates it.
+    env:
+      CPPAST_BACKEND_BUILD: '1'
+      LLVM_DOWNLOAD_URL: https://github.com/llvm/llvm-project/releases/download/llvmorg-15.0.7/clang+llvm-15.0.7-x86_64-apple-darwin21.0.tar.xz
     steps:
       - name: Checkout target branch
         uses: actions/checkout@v4
@@ -66,7 +70,7 @@ jobs:
           branch: gen/${{ steps.prepare_target_branch.outputs.final_target_branch }}
           base: ${{ steps.prepare_target_branch.outputs.final_target_branch }}
           delete-branch: true
-          draft: false
+          draft: true
           title: "feat: generate code"
           body: |
             Generate code with the following content:
