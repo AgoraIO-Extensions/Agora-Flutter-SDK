@@ -13,17 +13,17 @@
     "@types/node": "^20.6.0"
   },
   "dependencies": {
-    "@agoraio-extensions/cxx-parser": "git@github.com:AgoraIO-Extensions/terra.git#commit=c3e7dcc90757a4f549bd57e612a31ac04470f204&workspace=cxx-parser",
-    "@agoraio-extensions/terra": "git@github.com:AgoraIO-Extensions/terra.git#commit=c3e7dcc90757a4f549bd57e612a31ac04470f204&workspace=terra",
-    "@agoraio-extensions/terra-core": "git@github.com:AgoraIO-Extensions/terra.git#commit=c3e7dcc90757a4f549bd57e612a31ac04470f204&workspace=terra-core",
+    "@agoraio-extensions/cxx-parser": "git@github.com:AgoraIO-Extensions/terra.git#commit=0b224c38622b0e9b8ebce2efc3b6923835bce434&workspace=cxx-parser",
+    "@agoraio-extensions/terra": "git@github.com:AgoraIO-Extensions/terra.git#commit=0b224c38622b0e9b8ebce2efc3b6923835bce434&workspace=terra",
+    "@agoraio-extensions/terra-core": "git@github.com:AgoraIO-Extensions/terra.git#commit=0b224c38622b0e9b8ebce2efc3b6923835bce434&workspace=terra-core",
     "@agoraio-extensions/terra_shared_configs": "git@github.com:AgoraIO-Extensions/terra_shared_configs.git#commit=5a5f75e701b50dd4dbd8df232643e1dc68e9dbb3",
     "lodash": "^4.17.21",
     "ts-node": "^10.9.1",
     "typescript": "^5.1.6"
   },
   "resolutions": {
-    "@agoraio-extensions/cxx-parser": "git@github.com:AgoraIO-Extensions/terra.git#commit=c3e7dcc90757a4f549bd57e612a31ac04470f204&workspace=cxx-parser",
-    "@agoraio-extensions/terra-core": "git@github.com:AgoraIO-Extensions/terra.git#commit=c3e7dcc90757a4f549bd57e612a31ac04470f204&workspace=terra-core"
+    "@agoraio-extensions/cxx-parser": "git@github.com:AgoraIO-Extensions/terra.git#commit=0b224c38622b0e9b8ebce2efc3b6923835bce434&workspace=cxx-parser",
+    "@agoraio-extensions/terra-core": "git@github.com:AgoraIO-Extensions/terra.git#commit=0b224c38622b0e9b8ebce2efc3b6923835bce434&workspace=terra-core"
   },
   "packageManager": "yarn@4.19.0"
 }

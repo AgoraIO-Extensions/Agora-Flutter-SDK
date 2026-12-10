@@ -3,12 +3,30 @@ import 'dart:convert';
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:agora_rtc_engine/src/binding/agora_media_engine_impl.dart'
     as binding;
+import 'package:agora_rtc_engine/src/impl/agora_media_engine_impl_override.dart'
+    as implementation;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iris_method_channel/iris_method_channel.dart';
 
 class _Channel implements IrisMethodChannel {
   final calls = <IrisMethodCall>[];
+  final registered = <ScopedEvent>[];
+  final unregistered = <ScopedEvent>[];
   CallApiResult result = CallApiResult(data: {'result': 0}, irisReturnCode: 0);
+
+  @override
+  Future<CallApiResult> registerEventHandler(
+      ScopedEvent event, String params) async {
+    registered.add(event);
+    return result;
+  }
+
+  @override
+  Future<CallApiResult> unregisterEventHandler(
+      ScopedEvent event, String params) async {
+    unregistered.add(event);
+    return result;
+  }
 
   @override
   Future<CallApiResult> invokeMethod(IrisMethodCall call) async {
@@ -30,18 +48,36 @@ void unregisterFromPublicInterface(
 void main() {
   const config = LoopbackAudioTrackConfig(appName: 'fixture-app', volume: 37);
 
+  test('the restored public face unregister uses the existing observer path',
+      () {
+    final channel = _Channel();
+    final MediaEngine engine = implementation.MediaEngineImpl.create(channel);
+    const observer = FaceInfoObserver();
+    engine.registerFaceInfoObserver(observer);
+    unregisterFromPublicInterface(engine, observer);
+    expect(channel.registered.single.registerName,
+        'MediaEngine_registerFaceInfoObserver');
+    expect(channel.unregistered.single.unregisterName,
+        'MediaEngine_unregisterFaceInfoObserver');
+    expect(channel.registered.single.handler,
+        equals(channel.unregistered.single.handler));
+    expect(channel.calls, isEmpty);
+  });
+
   test('loopback creation still returns the track ID once', () async {
     final channel = _Channel()
       ..result = CallApiResult(data: {'result': 71}, irisReturnCode: 0);
     final MediaEngine engine = binding.MediaEngineImpl(channel);
     expect(await engine.createLoopbackAudioTrack(config), 71);
-    expect(channel.calls.single.funcName, 'MediaEngine_createLoopbackAudioTrack');
+    expect(
+        channel.calls.single.funcName, 'MediaEngine_createLoopbackAudioTrack');
   });
 
   test('the legacy positional update retains its integer result', () async {
     final channel = _Channel();
     final MediaEngine engine = binding.MediaEngineImpl(channel);
-    final Future<int> update = engine.updateLoopbackAudioTrackConfig(71, config);
+    final Future<int> update =
+        engine.updateLoopbackAudioTrackConfig(71, config);
     expect(await update, 0);
     expect(channel.calls.single.funcName,
         'MediaEngine_updateLoopbackAudioTrackConfig');
@@ -56,12 +92,14 @@ void main() {
     final MediaEngine engine = binding.MediaEngineImpl(channel);
     final Future<int> destroy = engine.destroyLoopbackAudioTrack(71);
     expect(await destroy, 0);
-    expect(channel.calls.single.funcName, 'MediaEngine_destroyLoopbackAudioTrack');
+    expect(
+        channel.calls.single.funcName, 'MediaEngine_destroyLoopbackAudioTrack');
     expect(jsonDecode(channel.calls.single.params), {'trackId': 71});
   });
 
   for (final operation in ['update', 'destroy']) {
-    test('$operation preserves native rejection without a second call', () async {
+    test('$operation preserves native rejection without a second call',
+        () async {
       final channel = _Channel()
         ..result = CallApiResult(data: {'result': -7}, irisReturnCode: 0);
       final MediaEngine engine = binding.MediaEngineImpl(channel);
@@ -83,7 +121,8 @@ void main() {
     expect(channel.calls.length, 1);
   });
 
-  test('the historical disconnected spelling aliases the same native value', () {
+  test('the historical disconnected spelling aliases the same native value',
+      () {
     // ignore: deprecated_member_use_from_same_package
     final legacy = LocalVideoStreamError
         .localVideoStreamReasonScreenCaptureDisplayDiscnnected;

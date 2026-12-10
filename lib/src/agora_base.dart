@@ -2904,6 +2904,13 @@ enum LocalVideoStreamError {
   /// @nodoc
   @JsonValue(30)
   localVideoStreamReasonScreenCaptureDisplayDisconnected,
+  ;
+
+  @Deprecated(
+      'Use localVideoStreamReasonScreenCaptureDisplayDisconnected instead')
+  static const LocalVideoStreamError
+      localVideoStreamReasonScreenCaptureDisplayDiscnnected =
+      localVideoStreamReasonScreenCaptureDisplayDisconnected;
 }
 
 /// @nodoc

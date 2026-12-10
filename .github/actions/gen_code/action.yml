@@ -41,6 +41,9 @@ runs:
         generate-comment: false
         working-directory: ${{ inputs.working_directory }}
         generate-code-command: |
+          # The shared action exports a Linux LLVM URL; select the Mac source build here.
+          export CPPAST_BACKEND_BUILD=1
+          export LLVM_DOWNLOAD_URL=https://github.com/llvm/llvm-project/releases/download/llvmorg-15.0.7/clang+llvm-15.0.7-x86_64-apple-darwin21.0.tar.xz
           corepack enable && bash scripts/code_gen.sh ${{ inputs.code_gen_public_headers }}
         generate-comment-command: ""
         github-token: ""
