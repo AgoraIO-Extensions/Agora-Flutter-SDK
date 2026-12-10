@@ -330,7 +330,7 @@ class MediaEngineImpl implements MediaEngine {
   }
 
   @override
-  Future<void> destroyLoopbackAudioTrack(int trackId) async {
+  Future<int> destroyLoopbackAudioTrack(int trackId) async {
     final apiType =
         '${isOverrideClassName ? className : 'MediaEngine'}_destroyLoopbackAudioTrack';
     final param = createParams({'trackId': trackId});
@@ -344,11 +344,12 @@ class MediaEngineImpl implements MediaEngine {
     if (result < 0) {
       throw AgoraRtcException(code: result);
     }
+    return result as int;
   }
 
   @override
-  Future<void> updateLoopbackAudioTrackConfig(
-      {required int trackId, required LoopbackAudioTrackConfig config}) async {
+  Future<int> updateLoopbackAudioTrackConfig(
+      int trackId, LoopbackAudioTrackConfig config) async {
     final apiType =
         '${isOverrideClassName ? className : 'MediaEngine'}_updateLoopbackAudioTrackConfig';
     final param = createParams({'trackId': trackId, 'config': config.toJson()});
@@ -364,6 +365,7 @@ class MediaEngineImpl implements MediaEngine {
     if (result < 0) {
       throw AgoraRtcException(code: result);
     }
+    return result as int;
   }
 
   @override

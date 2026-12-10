@@ -20,4 +20,7 @@ bash ${PROJECT_ROOT}/tool/testcase_gen/build.sh
 
 dart format .
 
+# Compile the SDK and independent old-consumer tests before publishing a PR.
+flutter test
+
 popd

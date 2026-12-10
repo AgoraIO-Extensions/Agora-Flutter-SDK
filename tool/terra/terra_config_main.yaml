@@ -49,6 +49,7 @@ parsers:
     package: '@agoraio-extensions/terra_shared_configs'
     args:
       convertReturnToVoid: true
+      configFilePath: configs/return_type_parser.config.ts
 
   - name: FixEnumConstantParser
     package: '@agoraio-extensions/terra_shared_configs'

@@ -344,7 +344,12 @@ export function functionSignature(
   }
   let functionName = dartName(memberFunction);
   let defaultValue = "";
-  let isNeedRequiredKeyword = memberFunction.parameters.length > 1;
+  // This API shipped with positional arguments before it was generated.
+  const useLegacyPositionalParameters =
+    memberFunction.fullName ===
+    "agora::media::IMediaEngine.updateLoopbackAudioTrackConfig";
+  let isNeedRequiredKeyword =
+    !useLegacyPositionalParameters && memberFunction.parameters.length > 1;
   let asyncKeywordSurffix =
     isSynchronizedFunc || ignoreAsyncKeyword ? "" : "async";
 
@@ -382,8 +387,9 @@ export function functionSignature(
     .join(",");
 
   if (
-    memberFunction.parameters.find((it) => it.default_value) ||
-    memberFunction.parameters.length > 1
+    !useLegacyPositionalParameters &&
+    (memberFunction.parameters.find((it) => it.default_value) ||
+      memberFunction.parameters.length > 1)
   ) {
     parameterListBlock = `{${parameterListBlock}}`;
   }

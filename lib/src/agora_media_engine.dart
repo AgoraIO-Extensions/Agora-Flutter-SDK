@@ -213,11 +213,11 @@ abstract class MediaEngine {
   Future<int> createLoopbackAudioTrack(LoopbackAudioTrackConfig config);
 
   /// @nodoc
-  Future<void> destroyLoopbackAudioTrack(int trackId);
+  Future<int> destroyLoopbackAudioTrack(int trackId);
 
   /// @nodoc
-  Future<void> updateLoopbackAudioTrackConfig(
-      {required int trackId, required LoopbackAudioTrackConfig config});
+  Future<int> updateLoopbackAudioTrackConfig(
+      int trackId, LoopbackAudioTrackConfig config);
 
   /// @nodoc
   Future<void> release();
