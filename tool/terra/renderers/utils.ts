@@ -201,6 +201,12 @@ export function renderJsonSerializable(
 
 export function renderEnumJsonSerializable(enumz: Enumz) {
   let enumName = dartName(enumz);
+  const correctedName = "localVideoStreamReasonScreenCaptureDisplayDisconnected";
+  const legacyName = "localVideoStreamReasonScreenCaptureDisplayDiscnnected";
+  const needsLegacyAlias =
+    enumName === "LocalVideoStreamError" &&
+    enumz.enum_constants.some((it) => dartName(it) === correctedName) &&
+    !enumz.enum_constants.some((it) => dartName(it) === legacyName);
   return `
 @JsonEnum(alwaysCreate: true)
 enum ${enumName} {
@@ -212,6 +218,9 @@ enum ${enumName} {
     `;
     })
     .join("\n\n")}
+  ${needsLegacyAlias ? `;
+  @Deprecated('Use ${correctedName} instead')
+  static const ${enumName} ${legacyName} = ${correctedName};` : ""}
 }
 
 extension ${enumName}Ext on ${enumName} {

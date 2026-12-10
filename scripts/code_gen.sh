@@ -20,4 +20,7 @@ bash ${PROJECT_ROOT}/tool/testcase_gen/build.sh
 
 dart format .
 
+# Compile an independent old consumer after regeneration, before publishing a PR.
+flutter test test/codegen_legacy_media_engine_test.dart
+
 popd

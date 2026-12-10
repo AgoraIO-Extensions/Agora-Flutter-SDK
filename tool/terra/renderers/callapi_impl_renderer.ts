@@ -227,6 +227,15 @@ function callApiImplBlock(
   } else if (method.return_type.name != "void") {
     let returnType = dartName(method.return_type);
     returnBlock = `return result as ${returnType};`;
+    // Keep the error behavior of the previously handwritten loopback methods.
+    if (
+      [
+        "agora::media::IMediaEngine.destroyLoopbackAudioTrack",
+        "agora::media::IMediaEngine.updateLoopbackAudioTrackConfig",
+      ].includes(method.fullName)
+    ) {
+      returnBlock = `if (result < 0) { throw AgoraRtcException(code: result); }\n${returnBlock}`;
+    }
   } else {
     returnBlock = `if (result < 0) { throw AgoraRtcException(code: result); }`;
   }
