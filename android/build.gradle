@@ -17,6 +17,13 @@ rootProject.allprojects {
     repositories {
         google()
         mavenCentral()
+        // xagent fw-release 测试分支：测试版 iris / Native 只发在 Agora Maven
+        maven {
+            url 'https://download.agora.io/maven'
+            content {
+                includeGroup 'io.agora.rtc'
+            }
+        }
     }
 }
 
