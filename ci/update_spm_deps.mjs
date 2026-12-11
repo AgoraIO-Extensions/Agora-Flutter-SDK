@@ -758,7 +758,11 @@ function parseManifestDependency(source, platform) {
   };
 }
 
-async function computeIrisChecksum(artifactUrl) {
+async function computeArtifactChecksum(
+  artifactUrl,
+  requiredRoot = 'AgoraRtcWrapper.xcframework',
+  description = 'Iris SPM',
+) {
   const temporaryDirectory = await mkdtemp(
     path.join(os.tmpdir(), 'agora-iris-spm-checksum-'),
   );
@@ -807,7 +811,7 @@ async function computeIrisChecksum(artifactUrl) {
         ? `download timed out after ${artifactTimeoutMs} ms`
         : error.message;
       throw new Error(
-        `Failed to download Iris SPM artifact ${artifactUrl}: ${message}`,
+        `Failed to download ${description} artifact ${artifactUrl}: ${message}`,
       );
     }
 
@@ -818,16 +822,16 @@ async function computeIrisChecksum(artifactUrl) {
       }));
     } catch {
       throw new Error(
-        `Invalid Iris SPM artifact ${artifactUrl}: archive is not a valid zip`,
+        `Invalid ${description} artifact ${artifactUrl}: archive is not a valid zip`,
       );
     }
     if (
       !archiveEntries
         .split(/\r?\n/)
-        .some((entry) => entry.startsWith('AgoraRtcWrapper.xcframework/'))
+        .some((entry) => entry.startsWith(`${requiredRoot}/`))
     ) {
       throw new Error(
-        `Invalid Iris SPM artifact ${artifactUrl}: archive must contain AgoraRtcWrapper.xcframework at archive root`,
+        `Invalid ${description} artifact ${artifactUrl}: archive must contain ${requiredRoot} at archive root`,
       );
     }
 
@@ -840,14 +844,14 @@ async function computeIrisChecksum(artifactUrl) {
       ));
     } catch (error) {
       throw new Error(
-        `Failed to compute Iris SPM checksum for ${artifactUrl}: ${error.message}`,
+        `Failed to compute ${description} checksum for ${artifactUrl}: ${error.message}`,
       );
     }
 
     const checksum = stdout.trim();
     if (!/^[a-f0-9]{64}$/i.test(checksum)) {
       throw new Error(
-        `Invalid Iris SPM checksum output for ${artifactUrl}: ${checksum}`,
+        `Invalid ${description} checksum output for ${artifactUrl}: ${checksum}`,
       );
     }
     return checksum.toLowerCase();
@@ -892,7 +896,7 @@ async function resolveManifestDependency(source, dependency, platform) {
   if (dependency.irisUrl) {
     resolved.irisUrl = dependency.irisUrl;
     resolved.irisChecksum =
-      dependency.irisChecksum ?? (await computeIrisChecksum(dependency.irisUrl));
+      dependency.irisChecksum ?? (await computeArtifactChecksum(dependency.irisUrl));
   }
 
   return { current, resolved, sources };
@@ -1144,4 +1148,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === modulePath) {
   await main(process.argv.slice(2));
 }
 
-export { commitUpdates, parsePlatformDependencies };
+export { commitUpdates, computeArtifactChecksum, parsePlatformDependencies };
