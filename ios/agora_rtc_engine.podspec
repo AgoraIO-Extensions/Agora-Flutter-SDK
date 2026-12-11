@@ -15,9 +15,9 @@ project = OpenStruct.new YAML.load_file("../pubspec.yaml")
 agora_ios_sdk_version = '4.6.4.2'
 agora_ios_sdk_url = "https://download.agora.io/sdk/release/AgoraRtcEngine_Special_iOS-#{agora_ios_sdk_version}.zip"
 agora_ios_sdk_sha256 = '37bc083fa98d928ed80b395c6e1e3fd8a26f780ddbb451d495a1bc6b728c3b57'
-agora_ios_iris_version = '4.6.4.2-build.1'
-agora_ios_iris_url = "https://download.agora.io/sdk/release/AgoraIrisRTC_iOS-#{agora_ios_iris_version}.zip"
-agora_ios_iris_sha256 = 'a2acafd2b1a0a6038b42e6e8e4d1e719ceeb3367deab5fb3bca57d1ceaf58b9c'
+agora_ios_iris_version = '4.6.4.2-test.5'
+agora_ios_iris_url = 'https://download.agora.io/sdk/release/AgoraIrisRTC_iOS-4.6.4.2-test.5.zip'
+agora_ios_iris_sha256 = 'a005731cc8a5c0b61a633faac360947b181d377247ce29c35bda5045e2cc3c6f'
 agora_ios_weak_frameworks = %w[
   AgoraAiEchoCancellationExtension
   AgoraAiEchoCancellationLLExtension
