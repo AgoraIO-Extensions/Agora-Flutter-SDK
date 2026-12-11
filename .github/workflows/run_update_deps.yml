@@ -73,13 +73,16 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Test SPM dependency updater
+      - name: Test dependency updaters
         shell: bash
         run: |
           if [[ -f ci/update_spm_deps.test.mjs ]]; then
             node --test ci/update_spm_deps.test.mjs
           else
             echo "SPM updater tests skipped for target ref without updater rules"
+          fi
+          if [[ -f ci/update_native_deps.test.mjs ]]; then
+            node --test ci/update_native_deps.test.mjs
           fi
 
       - name: Parse dependencies content
@@ -127,10 +130,11 @@ jobs:
 
       - name: Update dependencies with parsed dependencies content
         if: ${{ inputs.dependencies_content != '' }}
+        env:
+          PARSED_DEPENDENCIES: ${{ steps.parse_dependencies_content.outputs.matches }}
         shell: bash
         run: |
-          # call ci/run_update_deps.sh with output of steps.parse_dependencies_content.outputs.matches
-          bash ci/run_update_deps.sh ${{ steps.parse_dependencies_content.outputs.matches }}
+          bash ci/run_update_deps.sh "$PARSED_DEPENDENCIES"
 
       - name: Update Apple SPM dependencies
         if: ${{ inputs.dependencies_content != '' }}
