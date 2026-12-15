@@ -1374,7 +1374,7 @@ void rtcEngineExSmokeTestCases() {
       try {
         int uid = 5;
         RdtStreamType type = RdtStreamType.rdtStreamCmd;
-        String data = "hello";
+        Uint8List data = Uint8List.fromList([1, 1, 1, 1, 1]);
         int length = 5;
         String connectionChannelId = "hello";
         int connectionLocalUid = 5;
@@ -1421,7 +1421,7 @@ void rtcEngineExSmokeTestCases() {
 
       try {
         int uid = 5;
-        String data = "hello";
+        Uint8List data = Uint8List.fromList([1, 1, 1, 1, 1]);
         int length = 5;
         String connectionChannelId = "hello";
         int connectionLocalUid = 5;
