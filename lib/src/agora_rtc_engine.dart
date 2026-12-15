@@ -2015,7 +2015,7 @@ class RtcEngineEventHandler {
   /// Since Available since v6.6.2. You can use this callback to get the reason for the local video event.
   ///
   /// * [source] Type of video source. See VideoSourceType.
-  /// * [event] Type of local video event. See LocalVideoEventType.
+  /// * [event] Type of local video event: localVideoEventTypeScreenCaptureWindowHidden : The screen capture window is hidden. localVideoEventTypeScreenCaptureWindowRecoverFromHidden : The screen capture window recovers from the hidden state. localVideoEventTypeScreenCaptureStoppedByUser : Screen capture is stopped by the user. localVideoEventTypeScreenCaptureSystemInternalError : A system internal error occurs during screen capture. localVideoEventTypeCameraFocalLengthApplied : The requested wide-angle or ultra-wide-angle camera is applied. localVideoEventTypeCameraFocalLengthFallbackToDefault : The requested wide-angle or ultra-wide-angle camera cannot be opened, and the SDK falls back to the default camera.
   final void Function(VideoSourceType source, LocalVideoEventType event)?
       onLocalVideoEvent;
 
@@ -2280,7 +2280,7 @@ class RtcEngineEventHandler {
 
   /// @nodoc
   final void Function(RtcConnection connection, int userId, RdtStreamType type,
-      String data, int length)? onRdtMessage;
+      Uint8List data, int length)? onRdtMessage;
 
   /// @nodoc
   final void Function(RtcConnection connection, int userId, RdtState state)?
@@ -2288,7 +2288,7 @@ class RtcEngineEventHandler {
 
   /// @nodoc
   final void Function(
-          RtcConnection connection, int userId, String data, int length)?
+          RtcConnection connection, int userId, Uint8List data, int length)?
       onMediaControlMessage;
 
   /// Callback when the token has expired.
@@ -6247,12 +6247,12 @@ abstract class RtcEngine {
   Future<void> sendRdtMessage(
       {required int uid,
       required RdtStreamType type,
-      required String data,
+      required Uint8List data,
       required int length});
 
   /// @nodoc
   Future<void> sendMediaControlMessage(
-      {required int uid, required String data, required int length});
+      {required int uid, required Uint8List data, required int length});
 
   /// Adds a local video watermark.
   ///
