@@ -50,6 +50,8 @@ testWidgets('{{TEST_CASE_NAME}}', (WidgetTester tester) async {
         'onCameraCapturerConfigurationChanged',
         'onDownlinkNetworkInfoUpdated',
         'onStreamMessage',
+        'onRdtMessage',
+        'onMediaControlMessage',
       ],
     ),
     EventHandlerTemplatedTestCase(
