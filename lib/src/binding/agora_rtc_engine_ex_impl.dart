@@ -735,7 +735,7 @@ class RtcEngineExImpl extends RtcEngineImpl implements RtcEngineEx {
   Future<void> sendRdtMessageEx(
       {required int uid,
       required RdtStreamType type,
-      required String data,
+      required Uint8List data,
       required int length,
       required RtcConnection connection}) async {
     final apiType =
@@ -743,11 +743,11 @@ class RtcEngineExImpl extends RtcEngineImpl implements RtcEngineEx {
     final requestParam = createParams({
       'uid': uid,
       'type': type.value(),
-      'data': data,
       'length': length,
       'connection': connection.toJson()
     });
     final List<Uint8List> buffers = [];
+    buffers.add(data);
     buffers.addAll(connection.collectBufferList());
     final callApiResult = await irisMethodChannel.invokeMethod(
         IrisMethodCall(apiType, jsonEncode(requestParam), buffers: buffers));
@@ -764,18 +764,15 @@ class RtcEngineExImpl extends RtcEngineImpl implements RtcEngineEx {
   @override
   Future<void> sendMediaControlMessageEx(
       {required int uid,
-      required String data,
+      required Uint8List data,
       required int length,
       required RtcConnection connection}) async {
     final apiType =
         '${isOverrideClassName ? className : 'RtcEngineEx'}_sendMediaControlMessageEx_907822a';
-    final requestParam = createParams({
-      'uid': uid,
-      'data': data,
-      'length': length,
-      'connection': connection.toJson()
-    });
+    final requestParam = createParams(
+        {'uid': uid, 'length': length, 'connection': connection.toJson()});
     final List<Uint8List> buffers = [];
+    buffers.add(data);
     buffers.addAll(connection.collectBufferList());
     final callApiResult = await irisMethodChannel.invokeMethod(
         IrisMethodCall(apiType, jsonEncode(requestParam), buffers: buffers));
