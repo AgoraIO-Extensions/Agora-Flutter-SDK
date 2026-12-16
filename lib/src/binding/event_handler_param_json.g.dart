@@ -8,6 +8,32 @@ part of 'event_handler_param_json.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+AudioTrackObserverOnAudioTrackVolumeIndicationJson
+    _$AudioTrackObserverOnAudioTrackVolumeIndicationJsonFromJson(
+            Map<String, dynamic> json) =>
+        AudioTrackObserverOnAudioTrackVolumeIndicationJson(
+          trackId: (json['trackId'] as num?)?.toInt(),
+          volumeInfo: json['volumeInfo'] == null
+              ? null
+              : AudioTrackVolumeInfo.fromJson(
+                  json['volumeInfo'] as Map<String, dynamic>),
+        );
+
+Map<String, dynamic> _$AudioTrackObserverOnAudioTrackVolumeIndicationJsonToJson(
+    AudioTrackObserverOnAudioTrackVolumeIndicationJson instance) {
+  final val = <String, dynamic>{};
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('trackId', instance.trackId);
+  writeNotNull('volumeInfo', instance.volumeInfo?.toJson());
+  return val;
+}
+
 AudioEncodedFrameObserverOnRecordAudioEncodedFrameJson
     _$AudioEncodedFrameObserverOnRecordAudioEncodedFrameJsonFromJson(
             Map<String, dynamic> json) =>
@@ -1371,6 +1397,20 @@ const _$ErrorCodeTypeEnumMap = {
   ErrorCodeType.errAdmStartRecording: 1012,
   ErrorCodeType.errAdmStopRecording: 1013,
   ErrorCodeType.errVdmCameraNotAuthorized: 1501,
+  ErrorCodeType.errVideoeffectAssetInvalid: 1700,
+  ErrorCodeType.errVideoeffectSaveFailed: 1701,
+  ErrorCodeType.errVideoeffectEngineInvalid: 1702,
+  ErrorCodeType.errVideoeffectNodeNotActive: 1704,
+  ErrorCodeType.errVideoeffectInvalidParam: 1705,
+  ErrorCodeType.errVideoeffectNotSupported: 1706,
+  ErrorCodeType.errVideoeffectInvalidBundlePath: 1707,
+  ErrorCodeType.errAdmApplicationLoopback: 2007,
+  ErrorCodeType.errAdmApplicationLoopbackStopped: 2008,
+  ErrorCodeType.errAdmSystemLoopback: 2009,
+  ErrorCodeType.errAdmSystemLoopbackStopped: 2010,
+  ErrorCodeType.errAdmLoopbackNoPermission: 2011,
+  ErrorCodeType.errAdmLoopbackSilentDetected: 2012,
+  ErrorCodeType.errAdmLoopbackSilentRecovered: 2013,
 };
 
 RtcEngineEventHandlerOnAudioQualityJson

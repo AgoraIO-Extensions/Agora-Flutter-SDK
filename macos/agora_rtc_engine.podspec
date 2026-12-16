@@ -23,11 +23,11 @@ A new flutter plugin project.
     s.dependency 'AgoraRtcEngine_macOS', '4.6.0'
   else
     # iris dependencies start
-    s.dependency 'AgoraIrisRTC_macOS', '4.6.4-build.4'
+    s.dependency 'AgoraIrisRTC_macOS', '4.7.1.120-build.1'
     # iris dependencies end
 
     # native dependencies start
-    s.dependency 'AgoraRtcEngine_macOS_Preview', '4.6.4-build.3'
+    s.dependency 'ShengwangRtcEngine_Special_macOS', '4.7.1.120.1'
     # native dependencies end
   end
 
