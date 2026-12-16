@@ -1,5 +1,8 @@
 /// Event Ids mapping of iris api id.
 const eventIdsMapping = {
+  "AudioTrackObserver_onAudioTrackVolumeIndication": [
+    "AudioTrackObserver_onAudioTrackVolumeIndication_9bd73f7"
+  ],
   "AudioEncodedFrameObserver_onRecordAudioEncodedFrame": [
     "AudioEncodedFrameObserver_onRecordAudioEncodedFrame_d930ddc"
   ],

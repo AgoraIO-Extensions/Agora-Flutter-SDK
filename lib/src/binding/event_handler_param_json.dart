@@ -7,6 +7,41 @@ import '/src/binding_forward_export.dart';
 part 'event_handler_param_json.g.dart';
 
 @JsonSerializable(explicitToJson: true, includeIfNull: false)
+class AudioTrackObserverOnAudioTrackVolumeIndicationJson
+    implements AgoraSerializable {
+  const AudioTrackObserverOnAudioTrackVolumeIndicationJson(
+      {this.trackId, this.volumeInfo});
+
+  @JsonKey(name: 'trackId')
+  final int? trackId;
+
+  @JsonKey(name: 'volumeInfo')
+  final AudioTrackVolumeInfo? volumeInfo;
+
+  factory AudioTrackObserverOnAudioTrackVolumeIndicationJson.fromJson(
+          Map<String, dynamic> json) =>
+      _$AudioTrackObserverOnAudioTrackVolumeIndicationJsonFromJson(json);
+
+  @override
+  Map<String, dynamic> toJson() =>
+      _$AudioTrackObserverOnAudioTrackVolumeIndicationJsonToJson(this);
+}
+
+extension AudioTrackObserverOnAudioTrackVolumeIndicationJsonBufferExt
+    on AudioTrackObserverOnAudioTrackVolumeIndicationJson {
+  AudioTrackObserverOnAudioTrackVolumeIndicationJson fillBuffers(
+      List<Uint8List> bufferList) {
+    if (bufferList.isEmpty) return this;
+    return this;
+  }
+
+  List<Uint8List> collectBufferList() {
+    final bufferList = <Uint8List>[];
+    return bufferList;
+  }
+}
+
+@JsonSerializable(explicitToJson: true, includeIfNull: false)
 class AudioEncodedFrameObserverOnRecordAudioEncodedFrameJson
     implements AgoraSerializable {
   const AudioEncodedFrameObserverOnRecordAudioEncodedFrameJson(
