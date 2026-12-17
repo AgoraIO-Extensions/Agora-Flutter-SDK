@@ -12,29 +12,30 @@ let package = Package(
         .library(name: "agora-rtc-engine", targets: ["agora_rtc_engine"])
     ],
     dependencies: [
-        .package(url: "https://github.com/AgoraIO/AgoraRtcEngine_macOS.git", exact: "4.6.2"),
+        // Native tag 4.7.1.120 uses four version components; pin its commit for SwiftPM.
+        .package(url: "https://github.com/Shengwang-Lab/ShengwangRtcEngine_macOS.git", revision: "481e0fc3d88b8101beeba4340d7ba2ba1dc64bec"),
     ],
     targets: [
         .target(
             name: "agora_rtc_engine",
             dependencies: [
-                .product(name: "RtcBasic", package: "AgoraRtcEngine_macOS"),
-                .product(name: "AINS", package: "AgoraRtcEngine_macOS"),
-                .product(name: "AINSLL", package: "AgoraRtcEngine_macOS"),
-                .product(name: "AudioBeauty", package: "AgoraRtcEngine_macOS"),
-                .product(name: "ClearVision", package: "AgoraRtcEngine_macOS"),
-                .product(name: "ContentInspect", package: "AgoraRtcEngine_macOS"),
-                .product(name: "SpatialAudio", package: "AgoraRtcEngine_macOS"),
-                .product(name: "VirtualBackground", package: "AgoraRtcEngine_macOS"),
-                .product(name: "AIAEC", package: "AgoraRtcEngine_macOS"),
-                .product(name: "AIAECLL", package: "AgoraRtcEngine_macOS"),
-                .product(name: "VQA", package: "AgoraRtcEngine_macOS"),
-                .product(name: "FaceDetection", package: "AgoraRtcEngine_macOS"),
-                .product(name: "FaceCapture", package: "AgoraRtcEngine_macOS"),
-                .product(name: "LipSync", package: "AgoraRtcEngine_macOS"),
-                .product(name: "VideoCodecEnc", package: "AgoraRtcEngine_macOS"),
-                .product(name: "VideoAv1CodecEnc", package: "AgoraRtcEngine_macOS"),
-                .product(name: "ScreenCapture", package: "AgoraRtcEngine_macOS"),
+                .product(name: "RtcBasic", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "AINS", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "AINSLL", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "AudioBeauty", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "ClearVision", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "ContentInspect", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "SpatialAudio", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "VirtualBackground", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "AIAEC", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "AIAECLL", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "VQA", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "FaceDetection", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "FaceCapture", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "LipSync", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "VideoCodecEnc", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "VideoAv1CodecEnc", package: "ShengwangRtcEngine_macOS"),
+                .product(name: "ScreenCapture", package: "ShengwangRtcEngine_macOS"),
                 "AgoraRtcWrapper"
             ],
             cSettings: [

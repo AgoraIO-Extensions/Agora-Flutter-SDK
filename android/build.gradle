@@ -17,6 +17,20 @@ rootProject.allprojects {
     repositories {
         google()
         mavenCentral()
+        // This special release publishes its Iris and Native RTC AARs to CDN.
+        maven {
+            url 'https://download.agora.io/maven/'
+            content {
+                includeModule 'io.agora.rtc', 'iris-rtc'
+            }
+        }
+        maven {
+            url 'https://download.shengwang.cn/maven/'
+            content {
+                includeModule 'cn.shengwang.rtc', 'shengwang-special-full'
+                includeModule 'cn.shengwang.rtc', 'full-screen-sharing-special'
+            }
+        }
     }
 }
 

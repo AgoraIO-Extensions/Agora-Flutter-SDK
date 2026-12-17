@@ -1,5 +1,17 @@
 # Changelog
 
+## 6.6.4-sp.471120 (2026-12-17)
+
+### Features
+
+* Adapt to the RTC-only Native SDK 4.7.1.120 special release and Iris 4.7.1.120-build.1.
+* Add loopback audio track creation, volume indication, publish volume adjustment, and destruction, with the related configuration and event types.
+* Add remote render rotation APIs and video effect string parameters.
+
+### Bug Fixes
+
+* Wire audio track observer registration and unregistration through Iris, including listener lifecycle and error handling.
+
 ## [6.6.4](https://github.com/AgoraIO-Extensions/Agora-Flutter-SDK/compare/6.6.3...6.6.4) (2026-09-04)
 
 ### Features

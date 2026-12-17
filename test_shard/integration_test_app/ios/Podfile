@@ -1,3 +1,8 @@
+# This special release publishes Iris and Native RTC pods to CDN Specs sources.
+source 'https://download.agora.io/cocoapods/'
+source 'https://download.shengwang.cn/cocoapods/'
+source 'https://cdn.cocoapods.org/'
+
 # Uncomment this line to define a global platform for your project
 # platform :ios, '12.0'
 
