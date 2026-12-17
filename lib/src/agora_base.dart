@@ -3524,6 +3524,10 @@ enum LocalVideoStreamReason {
   /// 30: (Windows and macOS only) The display being captured has been disconnected. Prompt the user that screen sharing is paused and restart screen sharing.
   @JsonValue(30)
   localVideoStreamReasonScreenCaptureDisplayDisconnected,
+
+  /// @nodoc
+  @JsonValue(35)
+  localVideoStreamReasonScreenCaptureAlphaNotSupported,
 }
 
 /// @nodoc
@@ -6540,7 +6544,8 @@ class ScreenCaptureParameters implements AgoraSerializable {
       this.excludeWindowCount,
       this.highLightWidth,
       this.highLightColor,
-      this.enableHighLight});
+      this.enableHighLight,
+      this.enableAlpha});
 
   /// @nodoc
   @JsonKey(name: 'captureAudio')
@@ -6597,6 +6602,10 @@ class ScreenCaptureParameters implements AgoraSerializable {
   /// When sharing a partial region of a window or screen, if this parameter is set to true, the SDK highlights the entire window or screen. (macOS and Windows only) Whether to highlight the shared window or screen: true : Highlight. false : (Default) Do not highlight.
   @JsonKey(name: 'enableHighLight')
   final bool? enableHighLight;
+
+  /// @nodoc
+  @JsonKey(name: 'enableAlpha')
+  final bool? enableAlpha;
 
   /// @nodoc
   factory ScreenCaptureParameters.fromJson(Map<String, dynamic> json) =>

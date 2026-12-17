@@ -162,6 +162,9 @@ const eventIdsMapping = {
   "RtcEngineEventHandler_onAudioEffectFinished": [
     "RtcEngineEventHandler_onAudioEffectFinished_46f8ab7"
   ],
+  "RtcEngineEventHandler_onAudioEffectStateChanged": [
+    "RtcEngineEventHandler_onAudioEffectStateChanged_5aa05ef"
+  ],
   "RtcEngineEventHandler_onVideoDeviceStateChanged": [
     "RtcEngineEventHandler_onVideoDeviceStateChanged_976d8c3"
   ],

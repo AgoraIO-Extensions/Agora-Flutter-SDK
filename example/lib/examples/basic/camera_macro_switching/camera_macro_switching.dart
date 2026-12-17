@@ -25,8 +25,7 @@ class _CameraMacroSwitchingState extends State<CameraMacroSwitching> {
   bool _closing = false;
   String? _error;
 
-  bool get _supported =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+  bool get _supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 
   bool? get _allowAutoMacroSwitching {
     switch (_mode) {
@@ -174,7 +173,8 @@ class _CameraMacroSwitchingState extends State<CameraMacroSwitching> {
   @override
   Widget build(BuildContext context) {
     if (!_supported) {
-      return const Center(child: Text('This example is available on iOS only.'));
+      return const Center(
+          child: Text('This example is available on iOS only.'));
     }
     final controller = _controller;
     return WillPopScope(

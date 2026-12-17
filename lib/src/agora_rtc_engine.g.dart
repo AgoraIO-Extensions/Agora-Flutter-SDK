@@ -1169,6 +1169,13 @@ const _$AudioMixingReasonTypeEnumMap = {
   AudioMixingReasonType.audioMixingReasonOk: 0,
 };
 
+const _$AudioEffectStateEnumMap = {
+  AudioEffectState.audioEffectStatePlaying: 810,
+  AudioEffectState.audioEffectStatePaused: 811,
+  AudioEffectState.audioEffectStateStopped: 813,
+  AudioEffectState.audioEffectStateFailed: 814,
+};
+
 const _$InjectStreamStatusEnumMap = {
   InjectStreamStatus.injectStreamStatusStartSuccess: 0,
   InjectStreamStatus.injectStreamStatusStartAlreadyExists: 1,

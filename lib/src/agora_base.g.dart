@@ -1927,6 +1927,7 @@ ScreenCaptureParameters _$ScreenCaptureParametersFromJson(
       highLightWidth: (json['highLightWidth'] as num?)?.toInt(),
       highLightColor: (json['highLightColor'] as num?)?.toInt(),
       enableHighLight: json['enableHighLight'] as bool?,
+      enableAlpha: json['enableAlpha'] as bool?,
     );
 
 Map<String, dynamic> _$ScreenCaptureParametersToJson(
@@ -1951,6 +1952,7 @@ Map<String, dynamic> _$ScreenCaptureParametersToJson(
   writeNotNull('highLightWidth', instance.highLightWidth);
   writeNotNull('highLightColor', instance.highLightColor);
   writeNotNull('enableHighLight', instance.enableHighLight);
+  writeNotNull('enableAlpha', instance.enableAlpha);
   return val;
 }
 
@@ -2991,6 +2993,8 @@ const _$LocalVideoStreamReasonEnumMap = {
   LocalVideoStreamReason.localVideoStreamReasonScreenCaptureResumed: 29,
   LocalVideoStreamReason.localVideoStreamReasonScreenCaptureDisplayDisconnected:
       30,
+  LocalVideoStreamReason.localVideoStreamReasonScreenCaptureAlphaNotSupported:
+      35,
 };
 
 const _$RemoteAudioStateEnumMap = {

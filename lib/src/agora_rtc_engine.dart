@@ -142,6 +142,39 @@ extension AudioMixingReasonTypeExt on AudioMixingReasonType {
 
 /// @nodoc
 @JsonEnum(alwaysCreate: true)
+enum AudioEffectState {
+  /// @nodoc
+  @JsonValue(810)
+  audioEffectStatePlaying,
+
+  /// @nodoc
+  @JsonValue(811)
+  audioEffectStatePaused,
+
+  /// @nodoc
+  @JsonValue(813)
+  audioEffectStateStopped,
+
+  /// @nodoc
+  @JsonValue(814)
+  audioEffectStateFailed,
+}
+
+/// @nodoc
+extension AudioEffectStateExt on AudioEffectState {
+  /// @nodoc
+  static AudioEffectState fromValue(int value) {
+    return $enumDecode(_$AudioEffectStateEnumMap, value);
+  }
+
+  /// @nodoc
+  int value() {
+    return _$AudioEffectStateEnumMap[this]!;
+  }
+}
+
+/// @nodoc
+@JsonEnum(alwaysCreate: true)
 enum InjectStreamStatus {
   /// @nodoc
   @JsonValue(0)
@@ -1823,6 +1856,7 @@ class RtcEngineEventHandler {
     this.onAudioMixingPositionChanged,
     this.onAudioMixingFinished,
     this.onAudioEffectFinished,
+    this.onAudioEffectStateChanged,
     this.onVideoDeviceStateChanged,
     this.onNetworkQuality,
     this.onIntraRequestReceived,
@@ -2024,6 +2058,10 @@ class RtcEngineEventHandler {
   ///
   /// * [soundId] The ID of the specified audio effect. Each audio effect has a unique ID.
   final void Function(int soundId)? onAudioEffectFinished;
+
+  /// @nodoc
+  final void Function(int soundId, AudioEffectState state)?
+      onAudioEffectStateChanged;
 
   /// Callback when a video device changes.
   ///

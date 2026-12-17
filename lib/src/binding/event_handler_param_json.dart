@@ -2043,6 +2043,41 @@ extension RtcEngineEventHandlerOnAudioEffectFinishedJsonBufferExt
 }
 
 @JsonSerializable(explicitToJson: true, includeIfNull: false)
+class RtcEngineEventHandlerOnAudioEffectStateChangedJson
+    implements AgoraSerializable {
+  const RtcEngineEventHandlerOnAudioEffectStateChangedJson(
+      {this.soundId, this.state});
+
+  @JsonKey(name: 'soundId')
+  final int? soundId;
+
+  @JsonKey(name: 'state')
+  final AudioEffectState? state;
+
+  factory RtcEngineEventHandlerOnAudioEffectStateChangedJson.fromJson(
+          Map<String, dynamic> json) =>
+      _$RtcEngineEventHandlerOnAudioEffectStateChangedJsonFromJson(json);
+
+  @override
+  Map<String, dynamic> toJson() =>
+      _$RtcEngineEventHandlerOnAudioEffectStateChangedJsonToJson(this);
+}
+
+extension RtcEngineEventHandlerOnAudioEffectStateChangedJsonBufferExt
+    on RtcEngineEventHandlerOnAudioEffectStateChangedJson {
+  RtcEngineEventHandlerOnAudioEffectStateChangedJson fillBuffers(
+      List<Uint8List> bufferList) {
+    if (bufferList.isEmpty) return this;
+    return this;
+  }
+
+  List<Uint8List> collectBufferList() {
+    final bufferList = <Uint8List>[];
+    return bufferList;
+  }
+}
+
+@JsonSerializable(explicitToJson: true, includeIfNull: false)
 class RtcEngineEventHandlerOnVideoDeviceStateChangedJson
     implements AgoraSerializable {
   const RtcEngineEventHandlerOnVideoDeviceStateChangedJson(

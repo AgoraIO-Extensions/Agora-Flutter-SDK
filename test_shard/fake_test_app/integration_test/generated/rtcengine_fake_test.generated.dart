@@ -6952,6 +6952,7 @@ void rtcEngineSmokeTestCases() {
         int captureParamsHighLightWidth = 5;
         int captureParamsHighLightColor = 5;
         bool captureParamsEnableHighLight = true;
+        bool captureParamsEnableAlpha = true;
         ScreenCaptureParameters captureParams = ScreenCaptureParameters(
           captureAudio: captureParamsCaptureAudio,
           audioParams: captureParamsAudioParams,
@@ -6965,6 +6966,7 @@ void rtcEngineSmokeTestCases() {
           highLightWidth: captureParamsHighLightWidth,
           highLightColor: captureParamsHighLightColor,
           enableHighLight: captureParamsEnableHighLight,
+          enableAlpha: captureParamsEnableAlpha,
         );
         await rtcEngine.startScreenCaptureByDisplayId(
           displayId: displayId,
@@ -7048,6 +7050,7 @@ void rtcEngineSmokeTestCases() {
         int captureParamsHighLightWidth = 5;
         int captureParamsHighLightColor = 5;
         bool captureParamsEnableHighLight = true;
+        bool captureParamsEnableAlpha = true;
         ScreenCaptureParameters captureParams = ScreenCaptureParameters(
           captureAudio: captureParamsCaptureAudio,
           audioParams: captureParamsAudioParams,
@@ -7061,6 +7064,7 @@ void rtcEngineSmokeTestCases() {
           highLightWidth: captureParamsHighLightWidth,
           highLightColor: captureParamsHighLightColor,
           enableHighLight: captureParamsEnableHighLight,
+          enableAlpha: captureParamsEnableAlpha,
         );
         await rtcEngine.startScreenCaptureByScreenRect(
           screenRect: screenRect,
@@ -7166,6 +7170,7 @@ void rtcEngineSmokeTestCases() {
         int captureParamsHighLightWidth = 5;
         int captureParamsHighLightColor = 5;
         bool captureParamsEnableHighLight = true;
+        bool captureParamsEnableAlpha = true;
         ScreenCaptureParameters captureParams = ScreenCaptureParameters(
           captureAudio: captureParamsCaptureAudio,
           audioParams: captureParamsAudioParams,
@@ -7179,6 +7184,7 @@ void rtcEngineSmokeTestCases() {
           highLightWidth: captureParamsHighLightWidth,
           highLightColor: captureParamsHighLightColor,
           enableHighLight: captureParamsEnableHighLight,
+          enableAlpha: captureParamsEnableAlpha,
         );
         await rtcEngine.startScreenCaptureByWindowId(
           windowId: windowId,
@@ -7321,6 +7327,7 @@ void rtcEngineSmokeTestCases() {
         int captureParamsHighLightWidth = 5;
         int captureParamsHighLightColor = 5;
         bool captureParamsEnableHighLight = true;
+        bool captureParamsEnableAlpha = true;
         ScreenCaptureParameters captureParams = ScreenCaptureParameters(
           captureAudio: captureParamsCaptureAudio,
           audioParams: captureParamsAudioParams,
@@ -7334,6 +7341,7 @@ void rtcEngineSmokeTestCases() {
           highLightWidth: captureParamsHighLightWidth,
           highLightColor: captureParamsHighLightColor,
           enableHighLight: captureParamsEnableHighLight,
+          enableAlpha: captureParamsEnableAlpha,
         );
         await rtcEngine.updateScreenCaptureParameters(
           captureParams,
@@ -8611,6 +8619,7 @@ void rtcEngineSmokeTestCases() {
           onAudioMixingPositionChanged: (int position) {},
           onAudioMixingFinished: () {},
           onAudioEffectFinished: (int soundId) {},
+          onAudioEffectStateChanged: (int soundId, AudioEffectState state) {},
           onVideoDeviceStateChanged: (String deviceId,
               MediaDeviceType deviceType, MediaDeviceStateType deviceState) {},
           onNetworkQuality: (RtcConnection connection, int remoteUid,
@@ -8832,6 +8841,7 @@ void rtcEngineSmokeTestCases() {
           onAudioMixingPositionChanged: (int position) {},
           onAudioMixingFinished: () {},
           onAudioEffectFinished: (int soundId) {},
+          onAudioEffectStateChanged: (int soundId, AudioEffectState state) {},
           onVideoDeviceStateChanged: (String deviceId,
               MediaDeviceType deviceType, MediaDeviceStateType deviceState) {},
           onNetworkQuality: (RtcConnection connection, int remoteUid,
@@ -11081,6 +11091,7 @@ void rtcEngineSmokeTestCases() {
         int paramsHighLightWidth = 5;
         int paramsHighLightColor = 5;
         bool paramsEnableHighLight = true;
+        bool paramsEnableAlpha = true;
         ScreenCaptureParameters configParams = ScreenCaptureParameters(
           captureAudio: paramsCaptureAudio,
           audioParams: paramsAudioParams,
@@ -11094,6 +11105,7 @@ void rtcEngineSmokeTestCases() {
           highLightWidth: paramsHighLightWidth,
           highLightColor: paramsHighLightColor,
           enableHighLight: paramsEnableHighLight,
+          enableAlpha: paramsEnableAlpha,
         );
         int regionRectX = 5;
         int regionRectY = 5;
