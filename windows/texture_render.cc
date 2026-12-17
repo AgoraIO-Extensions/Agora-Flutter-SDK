@@ -54,7 +54,13 @@ void TextureRender::OnVideoFrameReceived(const void *videoFrame,
         if (buffer_.size() != data_size)
         {
             buffer_.resize(data_size);
+        }
 
+        // Compare width and height, not only the total pixel count: a 90-degree
+        // rotation (e.g. 1280x720 <-> 720x1280) keeps the pixel count unchanged.
+        if (frame_width_ != static_cast<decltype(frame_width_)>(video_frame->width) ||
+            frame_height_ != static_cast<decltype(frame_height_)>(video_frame->height))
+        {
             flutter::EncodableMap args = {
                 {EncodableValue("width"), EncodableValue(video_frame->width)},
                 {EncodableValue("height"), EncodableValue(video_frame->height)}};
