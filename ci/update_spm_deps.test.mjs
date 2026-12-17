@@ -18,6 +18,8 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 import * as spmUpdater from './update_spm_deps.mjs';
+// Keep consumer smoke configuration coverage in the existing CI test entrypoint.
+import './published_package_smoke.test.mjs';
 
 const { commitUpdates } = spmUpdater;
 
@@ -73,13 +75,25 @@ const irisBuildResultWithoutFailures = [
   "api 'io.agora.rtc:iris-rtc:4.7.0-dev.2'",
 ].join('\n');
 
-async function createTemporaryManifests() {
+async function createTemporaryManifests({ production = false } = {}) {
   const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'agora-spm-deps-'));
   const iosManifest = path.join(tempRoot, 'ios-Package.swift');
   const macosManifest = path.join(tempRoot, 'macos-Package.swift');
 
-  await writeFile(iosManifest, await readFile(sourceIosManifest, 'utf8'), 'utf8');
-  await writeFile(macosManifest, await readFile(sourceMacosManifest, 'utf8'), 'utf8');
+  // Generic updater tests use a stable baseline instead of the release branch's
+  // changing Native repositories and requirements. Production compatibility is
+  // covered separately below.
+  const fixtureDirectory = path.join(ciDir, 'fixtures', 'spm');
+  await writeFile(
+    iosManifest,
+    await readFile(production ? sourceIosManifest : path.join(fixtureDirectory, 'ios-Package.swift'), 'utf8'),
+    'utf8',
+  );
+  await writeFile(
+    macosManifest,
+    await readFile(production ? sourceMacosManifest : path.join(fixtureDirectory, 'macos-Package.swift'), 'utf8'),
+    'utf8',
+  );
 
   return { iosManifest, macosManifest };
 }
@@ -1444,4 +1458,80 @@ test('workflow old-ref guard preserves legacy input and rejects SPM intent', asy
     assert.ok(spmError, `SPM input must fail without updater: ${dependenciesContent}`);
     assert.match(spmError.stdout, /Target ref does not contain the Apple SPM dependency updater/);
   }
+});
+
+
+async function createSpecialManifests(t) {
+  const manifests = await createTemporaryManifests();
+  t.after(() => rm(path.dirname(manifests.iosManifest), { recursive: true, force: true }));
+  for (const [platform, manifestPath, requirement] of [
+    ['iOS', manifests.iosManifest, 'exact: "4.7.1-rc.120"'],
+    ['macOS', manifests.macosManifest, 'revision: "481e0fc3d88b8101beeba4340d7ba2ba1dc64bec"'],
+  ]) {
+    const original = await readFile(manifestPath, 'utf8');
+    const updated = original
+      .replace(`https://github.com/AgoraIO/AgoraRtcEngine_${platform}.git`,
+        `https://github.com/Shengwang-Lab/ShengwangRtcEngine_${platform}.git`)
+      .replace(/exact: "[^"]+"/, requirement)
+      .replaceAll(`package: "AgoraRtcEngine_${platform}"`, `package: "ShengwangRtcEngine_${platform}"`);
+    await writeFile(manifestPath, updated);
+  }
+  return manifests;
+}
+
+function nativeDeclarations(source) {
+  return {
+    package: source.match(/^\s*\.package\(url:.*$/m)?.[0].trim(),
+    products: [...source.matchAll(/\.product\(name: "[^"]+", package: "[^"]+"\)/g)]
+      .map((match) => match[0]),
+  };
+}
+
+const irisOnlyDependencies = [
+  `platform:iOS iris-url:${iosIrisUrl} iris-checksum:${iosIrisChecksum}`,
+  `platform:macOS iris-url:${macosIrisUrl} iris-checksum:${macosIrisChecksum}`,
+].join('\n');
+
+test('preserves Native dependencies in the production manifests when only Iris changes', async (t) => {
+  const manifests = await createTemporaryManifests({ production: true });
+  t.after(() => rm(path.dirname(manifests.iosManifest), { recursive: true, force: true }));
+  const before = await Promise.all([manifests.iosManifest, manifests.macosManifest].map((p) => readFile(p, 'utf8')));
+  await runUpdater(irisOnlyDependencies, manifests);
+  const after = await Promise.all([manifests.iosManifest, manifests.macosManifest].map((p) => readFile(p, 'utf8')));
+  after.forEach((source, index) => assert.deepEqual(nativeDeclarations(source), nativeDeclarations(before[index])));
+  assert.match(after[0], new RegExp(`checksum: "${iosIrisChecksum}"`));
+  assert.match(after[1], new RegExp(`checksum: "${macosIrisChecksum}"`));
+});
+
+test('preserves special Native exact/revision requirements and products across repeated Iris updates', async (t) => {
+  const manifests = await createSpecialManifests(t);
+  const paths = [manifests.iosManifest, manifests.macosManifest];
+  const before = await Promise.all(paths.map((p) => readFile(p, 'utf8')));
+  await runUpdater(irisOnlyDependencies, manifests);
+  const first = await Promise.all(paths.map((p) => readFile(p, 'utf8')));
+  first.forEach((source, index) => assert.deepEqual(nativeDeclarations(source), nativeDeclarations(before[index])));
+  assert.match(first[0], /ShengwangRtcEngine_iOS\.git", exact: "4\.7\.1-rc\.120"/);
+  assert.match(first[1], /ShengwangRtcEngine_macOS\.git", revision: "481e0fc3d88b8101beeba4340d7ba2ba1dc64bec"/);
+  await runUpdater(irisOnlyDependencies, manifests);
+  assert.deepEqual(await Promise.all(paths.map((p) => readFile(p, 'utf8'))), first);
+});
+
+test('can replace a special revision dependency with an explicit Native package and products', async (t) => {
+  const manifests = await createSpecialManifests(t);
+  await runUpdater(completeDependenciesContent, manifests);
+  const macos = await readFile(manifests.macosManifest, 'utf8');
+  assert.match(macos, /AgoraIO\/AgoraRtcEngine_macOS\.git", exact: "4\.6\.2"/);
+  assert.match(macos, /\.product\(name: "RtcBasic", package: "AgoraRtcEngine_macOS"\)/);
+  assert.doesNotMatch(macos, /revision:|package: "ShengwangRtcEngine_macOS"/);
+});
+
+test('still requires explicit products when switching away from a revision dependency', async (t) => {
+  const manifests = await createSpecialManifests(t);
+  const paths = [manifests.iosManifest, manifests.macosManifest];
+  const before = await Promise.all(paths.map((p) => readFile(p, 'utf8')));
+  await assert.rejects(
+    runUpdater('platform:macOS github:https://github.com/AgoraIO/AgoraRtcEngine_macOS.git tag:4.6.2', manifests),
+    /Native package changed for macOS; products must be provided explicitly/,
+  );
+  assert.deepEqual(await Promise.all(paths.map((p) => readFile(p, 'utf8'))), before);
 });

@@ -39,5 +39,24 @@ ruby -e '
 
 pushd "${APP_DIR}"
 flutter pub get
+# pub get generates the consumer Podfile when CocoaPods is in use.
+# Apply the special release setup documented for downstream consumers.
+if [[ -f "ios/Podfile" ]]; then
+  ruby - "ios/Podfile" <<'RUBY'
+path = ARGV.fetch(0)
+content = File.read(path)
+required_sources = %w[
+  https://download.agora.io/cocoapods/
+  https://download.shengwang.cn/cocoapods/
+  https://cdn.cocoapods.org/
+]
+existing_sources = content.scan(/^\s*source\s+['"]([^'"]+)['"]/).flatten
+missing_sources = required_sources - existing_sources
+unless missing_sources.empty?
+  declarations = missing_sources.map { |source| "source '#{source}'" }.join("\n")
+  File.write(path, "#{declarations}\n\n#{content}")
+end
+RUBY
+fi
 flutter build ios --simulator --no-codesign
 popd

@@ -80,7 +80,10 @@ test('Iris-only update preserves Native and the other three platforms', async (t
   await updateDependencies([{ platform: 'iOS', iris_cocoapods: dependencies[0].iris_cocoapods }], root);
   const after = await snapshot(root);
   assert.match(after[0], /'4.9.1-test.2'/);
-  assert.match(after[0], /s.dependency 'AgoraRtcEngine_iOS', '4.6.4'/);
+  const nativeBlock = /# native dependencies start[\s\S]*?# native dependencies end/;
+  const nativeBefore = before[0].match(nativeBlock)?.[0];
+  assert.ok(nativeBefore, 'Native dependency block must exist before the update');
+  assert.equal(after[0].match(nativeBlock)?.[0], nativeBefore);
   assert.deepEqual(after.slice(1), before.slice(1));
 });
 

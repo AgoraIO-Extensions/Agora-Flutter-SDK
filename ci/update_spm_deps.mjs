@@ -668,7 +668,7 @@ function replaceExactlyOnce(source, pattern, replacement, description) {
 
 function parsePackageDeclaration(line) {
   const match = line.match(
-    /^\s*(\.package\(url:\s*"([^"]+)",\s*(?:exact:\s*"[^"]+"|\.upToNextMajor\(from:\s*"[^"]+"\))\),?)\s*$/,
+    /^\s*(\.package\(url:\s*"([^"]+)",\s*(?:(?:exact|revision):\s*"[^"]+"|\.upToNextMajor\(from:\s*"[^"]+"\))\),?)\s*$/,
   );
   if (!match) {
     return null;
