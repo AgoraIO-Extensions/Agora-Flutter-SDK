@@ -26,6 +26,25 @@ Agora.io provides building blocks for you to add real-time voice and video commu
 To use this plugin, please add `agora_rtc_engine` as a dependency to
 your [pubspec.yaml](https://flutter.dev/docs/development/packages-and-plugins/using-packages) file.
 
+### Special release 6.6.4-sp.471120
+
+This RTC-only special release uses Native SDK 4.7.1.120 and Iris 4.7.1.120-build.1.
+
+The Android plugin adds the following Maven repositories for its Iris and Native RTC dependencies. If your application manages repositories in `settings.gradle`, include these repositories there as well:
+
+```groovy
+maven { url 'https://download.agora.io/maven/' }
+maven { url 'https://download.shengwang.cn/maven/' }
+```
+
+For iOS and macOS with CocoaPods, add these Specs sources at the top of your application's `Podfile`, then run `pod install --repo-update`:
+
+```ruby
+source 'https://download.agora.io/cocoapods/'
+source 'https://download.shengwang.cn/cocoapods/'
+source 'https://cdn.cocoapods.org/'
+```
+
 ## Getting Started
 
 * Get some basic and advanced examples from the [example](example/lib/examples) folder.
