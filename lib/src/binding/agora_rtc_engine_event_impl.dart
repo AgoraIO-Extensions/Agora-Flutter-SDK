@@ -268,6 +268,24 @@ class RtcEngineEventHandlerWrapper implements EventLoopEventHandler {
         rtcEngineEventHandler.onAudioEffectFinished!(soundId);
         return true;
 
+      case 'onAudioEffectStateChanged_5aa05ef':
+        if (rtcEngineEventHandler.onAudioEffectStateChanged == null) {
+          return true;
+        }
+        final jsonMap = jsonDecode(eventData);
+        RtcEngineEventHandlerOnAudioEffectStateChangedJson paramJson =
+            RtcEngineEventHandlerOnAudioEffectStateChangedJson.fromJson(
+                jsonMap);
+        paramJson = paramJson.fillBuffers(buffers);
+        int? soundId = paramJson.soundId;
+        AudioEffectState? state = paramJson.state;
+        if (soundId == null || state == null) {
+          return true;
+        }
+
+        rtcEngineEventHandler.onAudioEffectStateChanged!(soundId, state);
+        return true;
+
       case 'onVideoDeviceStateChanged_976d8c3':
         if (rtcEngineEventHandler.onVideoDeviceStateChanged == null) {
           return true;

@@ -1686,6 +1686,36 @@ Map<String, dynamic> _$RtcEngineEventHandlerOnAudioEffectFinishedJsonToJson(
   return val;
 }
 
+RtcEngineEventHandlerOnAudioEffectStateChangedJson
+    _$RtcEngineEventHandlerOnAudioEffectStateChangedJsonFromJson(
+            Map<String, dynamic> json) =>
+        RtcEngineEventHandlerOnAudioEffectStateChangedJson(
+          soundId: (json['soundId'] as num?)?.toInt(),
+          state: $enumDecodeNullable(_$AudioEffectStateEnumMap, json['state']),
+        );
+
+Map<String, dynamic> _$RtcEngineEventHandlerOnAudioEffectStateChangedJsonToJson(
+    RtcEngineEventHandlerOnAudioEffectStateChangedJson instance) {
+  final val = <String, dynamic>{};
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('soundId', instance.soundId);
+  writeNotNull('state', _$AudioEffectStateEnumMap[instance.state]);
+  return val;
+}
+
+const _$AudioEffectStateEnumMap = {
+  AudioEffectState.audioEffectStatePlaying: 810,
+  AudioEffectState.audioEffectStatePaused: 811,
+  AudioEffectState.audioEffectStateStopped: 813,
+  AudioEffectState.audioEffectStateFailed: 814,
+};
+
 RtcEngineEventHandlerOnVideoDeviceStateChangedJson
     _$RtcEngineEventHandlerOnVideoDeviceStateChangedJsonFromJson(
             Map<String, dynamic> json) =>
@@ -2083,6 +2113,8 @@ const _$LocalVideoStreamReasonEnumMap = {
   LocalVideoStreamReason.localVideoStreamReasonScreenCaptureResumed: 29,
   LocalVideoStreamReason.localVideoStreamReasonScreenCaptureDisplayDisconnected:
       30,
+  LocalVideoStreamReason.localVideoStreamReasonScreenCaptureAlphaNotSupported:
+      35,
 };
 
 RtcEngineEventHandlerOnRemoteVideoStateChangedJson
