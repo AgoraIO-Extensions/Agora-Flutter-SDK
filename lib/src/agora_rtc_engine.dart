@@ -2015,7 +2015,7 @@ class RtcEngineEventHandler {
   /// Since Available since v6.6.2. You can use this callback to get the reason for the local video event.
   ///
   /// * [source] Type of video source. See VideoSourceType.
-  /// * [event] Type of local video event. See LocalVideoEventType.
+  /// * [event] Type of local video event: localVideoEventTypeScreenCaptureWindowHidden : The screen capture window is hidden. localVideoEventTypeScreenCaptureWindowRecoverFromHidden : The screen capture window recovers from the hidden state. localVideoEventTypeScreenCaptureStoppedByUser : Screen capture is stopped by the user. localVideoEventTypeScreenCaptureSystemInternalError : A system internal error occurs during screen capture. localVideoEventTypeCameraFocalLengthApplied : The requested wide-angle or ultra-wide-angle camera is applied. localVideoEventTypeCameraFocalLengthFallbackToDefault : The requested wide-angle or ultra-wide-angle camera cannot be opened, and the SDK falls back to the default camera.
   final void Function(VideoSourceType source, LocalVideoEventType event)?
       onLocalVideoEvent;
 

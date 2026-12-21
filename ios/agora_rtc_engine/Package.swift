@@ -43,8 +43,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: "AgoraRtcWrapper",
-            url: "https://download.agora.io/sdk/release/AgoraIrisRTC_iOS-4.6.4.2-build.1.zip",
-            checksum: "a2acafd2b1a0a6038b42e6e8e4d1e719ceeb3367deab5fb3bca57d1ceaf58b9c"
+            url: "https://download.agora.io/sdk/release/AgoraIrisRTC_iOS-4.6.4.2-test.6.zip",
+            checksum: "93900196c41822fb42b95fb1461d7c4f3a760b97fdbae23968a9ac08049ff1a1"
         )
     ]
 )
