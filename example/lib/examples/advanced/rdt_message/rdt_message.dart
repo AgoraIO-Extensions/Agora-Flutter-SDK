@@ -91,6 +91,8 @@ class _State extends State<RdtMessage> {
     _engine.release();
   }
 
+  static const _mediaControlParam = '{"rtc.media_control_message_enable":true}';
+
   void _log(String msg) {
     // ignore: avoid_print
     print('[CSD-81104] $msg');
@@ -121,6 +123,9 @@ class _State extends State<RdtMessage> {
       onJoinChannelSuccess: (connection, elapsed) {
         _log('[onJoinChannelSuccess] ${connection.channelId} '
             'uid=${connection.localUid}');
+        // MediaControl is off by default; Native returns -5 (ERR_REFUSED) when sending
+        // without it. The switch is per connection, so set it again after joining.
+        _engine.setParameters(_mediaControlParam);
         setState(() => _isJoined = true);
       },
       onLeaveChannel: (connection, stats) {
@@ -156,6 +161,7 @@ class _State extends State<RdtMessage> {
     // RDT has to be enabled before joining the channel.
     await _engine.setParameters('{"rtc.rdt_auto_connect":true}');
     await _engine.setParameters('{"rtc.rdt_enable":true}');
+    await _engine.setParameters(_mediaControlParam);
     _log('sdk ${(await _engine.getVersion()).version}');
     setState(() => _ready = true);
   }
