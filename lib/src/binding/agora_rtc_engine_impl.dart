@@ -4755,14 +4755,16 @@ class RtcEngineImpl implements RtcEngine {
   Future<void> sendRdtMessage(
       {required int uid,
       required RdtStreamType type,
-      required String data,
+      required Uint8List data,
       required int length}) async {
     final apiType =
         '${isOverrideClassName ? className : 'RtcEngine'}_sendRdtMessage_ea5e5d7';
-    final requestParam = createParams(
-        {'uid': uid, 'type': type.value(), 'data': data, 'length': length});
+    final requestParam =
+        createParams({'uid': uid, 'type': type.value(), 'length': length});
+    final List<Uint8List> buffers = [];
+    buffers.add(data);
     final callApiResult = await irisMethodChannel.invokeMethod(
-        IrisMethodCall(apiType, jsonEncode(requestParam), buffers: null));
+        IrisMethodCall(apiType, jsonEncode(requestParam), buffers: buffers));
     if (callApiResult.irisReturnCode < 0) {
       throw AgoraRtcException(code: callApiResult.irisReturnCode);
     }
@@ -4775,13 +4777,14 @@ class RtcEngineImpl implements RtcEngine {
 
   @override
   Future<void> sendMediaControlMessage(
-      {required int uid, required String data, required int length}) async {
+      {required int uid, required Uint8List data, required int length}) async {
     final apiType =
         '${isOverrideClassName ? className : 'RtcEngine'}_sendMediaControlMessage_77edd82';
-    final requestParam =
-        createParams({'uid': uid, 'data': data, 'length': length});
+    final requestParam = createParams({'uid': uid, 'length': length});
+    final List<Uint8List> buffers = [];
+    buffers.add(data);
     final callApiResult = await irisMethodChannel.invokeMethod(
-        IrisMethodCall(apiType, jsonEncode(requestParam), buffers: null));
+        IrisMethodCall(apiType, jsonEncode(requestParam), buffers: buffers));
     if (callApiResult.irisReturnCode < 0) {
       throw AgoraRtcException(code: callApiResult.irisReturnCode);
     }

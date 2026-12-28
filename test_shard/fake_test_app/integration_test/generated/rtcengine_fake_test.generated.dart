@@ -8582,11 +8582,11 @@ void rtcEngineSmokeTestCases() {
           onStreamMessageError: (RtcConnection connection, int remoteUid,
               int streamId, ErrorCodeType code, int missed, int cached) {},
           onRdtMessage: (RtcConnection connection, int userId,
-              RdtStreamType type, String data, int length) {},
+              RdtStreamType type, Uint8List data, int length) {},
           onRdtStateChanged:
               (RtcConnection connection, int userId, RdtState state) {},
           onMediaControlMessage: (RtcConnection connection, int userId,
-              String data, int length) {},
+              Uint8List data, int length) {},
           onRequestToken: (RtcConnection connection) {},
           onTokenPrivilegeWillExpire:
               (RtcConnection connection, String token) {},
@@ -8805,11 +8805,11 @@ void rtcEngineSmokeTestCases() {
           onStreamMessageError: (RtcConnection connection, int remoteUid,
               int streamId, ErrorCodeType code, int missed, int cached) {},
           onRdtMessage: (RtcConnection connection, int userId,
-              RdtStreamType type, String data, int length) {},
+              RdtStreamType type, Uint8List data, int length) {},
           onRdtStateChanged:
               (RtcConnection connection, int userId, RdtState state) {},
           onMediaControlMessage: (RtcConnection connection, int userId,
-              String data, int length) {},
+              Uint8List data, int length) {},
           onRequestToken: (RtcConnection connection) {},
           onTokenPrivilegeWillExpire:
               (RtcConnection connection, String token) {},
@@ -9063,7 +9063,7 @@ void rtcEngineSmokeTestCases() {
       try {
         int uid = 5;
         RdtStreamType type = RdtStreamType.rdtStreamCmd;
-        String data = "hello";
+        Uint8List data = Uint8List.fromList([1, 1, 1, 1, 1]);
         int length = 5;
         await rtcEngine.sendRdtMessage(
           uid: uid,
@@ -9102,7 +9102,7 @@ void rtcEngineSmokeTestCases() {
 
       try {
         int uid = 5;
-        String data = "hello";
+        Uint8List data = Uint8List.fromList([1, 1, 1, 1, 1]);
         int length = 5;
         await rtcEngine.sendMediaControlMessage(
           uid: uid,
