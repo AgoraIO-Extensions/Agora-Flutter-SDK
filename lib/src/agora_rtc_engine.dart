@@ -2280,7 +2280,7 @@ class RtcEngineEventHandler {
 
   /// @nodoc
   final void Function(RtcConnection connection, int userId, RdtStreamType type,
-      String data, int length)? onRdtMessage;
+      Uint8List data, int length)? onRdtMessage;
 
   /// @nodoc
   final void Function(RtcConnection connection, int userId, RdtState state)?
@@ -2288,7 +2288,7 @@ class RtcEngineEventHandler {
 
   /// @nodoc
   final void Function(
-          RtcConnection connection, int userId, String data, int length)?
+          RtcConnection connection, int userId, Uint8List data, int length)?
       onMediaControlMessage;
 
   /// Callback when the token has expired.
@@ -6247,12 +6247,12 @@ abstract class RtcEngine {
   Future<void> sendRdtMessage(
       {required int uid,
       required RdtStreamType type,
-      required String data,
+      required Uint8List data,
       required int length});
 
   /// @nodoc
   Future<void> sendMediaControlMessage(
-      {required int uid, required String data, required int length});
+      {required int uid, required Uint8List data, required int length});
 
   /// Adds a local video watermark.
   ///
