@@ -211,6 +211,10 @@ class _State extends State<MediaPlayer> {
               ElevatedButton(
                 onPressed: !_isUrlOpened
                     ? () async {
+                        // playerEventFirstFrameAfterSeek is only reported
+                        // when this player option is on (default 0).
+                        await _mediaPlayerController.setPlayerOptionInInt(
+                            key: 'enable_seek_audio_callback', value: 1);
                         await _mediaPlayerController.open(
                             url: _textEditingController.text, startPos: 0);
                       }

@@ -138,6 +138,12 @@ class _State extends State<PushAudioFrame> {
       publishCustomAudioTrackId: _customTrackId,
       publishCustomAudioTrackAec: _publishCustomAudioTrackAec,
     );
+    if (_publishCustomAudioTrackAec && !_externalAec) {
+      // The SDK rejects publishCustomAudioTrackAec (-2) unless external AEC
+      // is on; turn on enableEchoCancellationExternal first.
+      logSink.log('[joinChannel] publishCustomAudioTrackAec needs '
+          'enableEchoCancellationExternal(true) first');
+    }
     logSink.log('[joinChannel] options: ${options.toJson()}');
     await _engine.joinChannel(
       token: config.token,

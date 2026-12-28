@@ -10,8 +10,9 @@ import 'package:flutter/material.dart';
 /// RdtMessage Example
 ///
 /// Sends reliable data transmission (RDT) and media control messages to a
-/// remote user as raw bytes. The SDK only opens an RDT session when
-/// `rtc.rdt_enable` is on at both ends, the remote user is online and the
+/// remote user as raw bytes. Both are off by default: media control messages
+/// need `rtc.media_control_message_enable`, and the SDK only opens an RDT
+/// session when `rtc.rdt_enable` is on at both ends, the remote user is online and the
 /// local user is a broadcaster; until [RtcEngineEventHandler.onRdtStateChanged]
 /// reports [RdtState.rdtStateOpened], `sendRdtMessage` fails.
 class RdtMessage extends StatefulWidget {
@@ -61,7 +62,8 @@ class _State extends State<RdtMessage> {
     await _engine.initialize(RtcEngineContext(
       appId: config.appId,
       channelProfile: ChannelProfileType.channelProfileLiveBroadcasting,
-      parameters: '{"rtc.rdt_enable":true}',
+      parameters:
+          '{"rtc.rdt_enable":true,"rtc.media_control_message_enable":true}',
     ));
 
     _engine.registerEventHandler(RtcEngineEventHandler(

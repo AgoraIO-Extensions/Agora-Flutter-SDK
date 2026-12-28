@@ -43,6 +43,7 @@ class DartRtcEngineInitContext {
   public appId?: string = undefined;
   public areaCode?: Constants.AreaCode = undefined;
   public logConfig?: DartRtcEngineLogConfig = undefined;
+  public parameters?: string = undefined;
 }
 
 class DartRtcEngineCanvas {
@@ -148,6 +149,11 @@ export default class AgoraRtcEnginePlugin
     }
     if (initContext.areaCode !== undefined) {
       config.areaCode = initContext.areaCode;
+    }
+    // RtcEngineContext.parameters: the engine is created here, so private
+    // parameters must go in with the config rather than through Iris.
+    if (initContext.parameters !== undefined && initContext.parameters !== null) {
+      config.mParameters = initContext.parameters;
     }
     if (initContext.logConfig !== undefined) {
       config.mLogConfig = new LogConfig();
