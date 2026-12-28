@@ -282,6 +282,10 @@ enum MediaPlayerEvent {
   /// @nodoc
   @JsonValue(19)
   playerEventHttpRedirect,
+
+  /// @nodoc
+  @JsonValue(20)
+  playerEventFirstFrameAfterSeek,
 }
 
 /// @nodoc

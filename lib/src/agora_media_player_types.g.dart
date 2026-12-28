@@ -243,6 +243,7 @@ const _$MediaPlayerEventEnumMap = {
   MediaPlayerEvent.playerEventTryOpenSucceed: 17,
   MediaPlayerEvent.playerEventTryOpenFailed: 18,
   MediaPlayerEvent.playerEventHttpRedirect: 19,
+  MediaPlayerEvent.playerEventFirstFrameAfterSeek: 20,
 };
 
 const _$PlayerPreloadEventEnumMap = {

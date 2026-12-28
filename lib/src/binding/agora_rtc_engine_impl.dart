@@ -238,6 +238,27 @@ class VideoEffectObjectImpl implements VideoEffectObject {
   }
 
   @override
+  Future<void> setVideoEffectStringParam(
+      {required String option,
+      required String key,
+      required String param}) async {
+    final apiType =
+        '${isOverrideClassName ? className : 'VideoEffectObject'}_setVideoEffectStringParam_0e4f59e';
+    final requestParam =
+        createParams({'option': option, 'key': key, 'param': param});
+    final callApiResult = await irisMethodChannel.invokeMethod(
+        IrisMethodCall(apiType, jsonEncode(requestParam), buffers: null));
+    if (callApiResult.irisReturnCode < 0) {
+      throw AgoraRtcException(code: callApiResult.irisReturnCode);
+    }
+    final rm = callApiResult.data;
+    final result = rm['result'];
+    if (result < 0) {
+      throw AgoraRtcException(code: result);
+    }
+  }
+
+  @override
   Future<void> setVideoEffectFloatParam(
       {required String option,
       required String key,
@@ -2817,6 +2838,25 @@ class RtcEngineImpl implements RtcEngine {
     }
     final callApiResult = await irisMethodChannel.invokeMethod(
         IrisMethodCall(apiType, jsonEncode(requestParam), buffers: buffers));
+    if (callApiResult.irisReturnCode < 0) {
+      throw AgoraRtcException(code: callApiResult.irisReturnCode);
+    }
+    final rm = callApiResult.data;
+    final result = rm['result'];
+    if (result < 0) {
+      throw AgoraRtcException(code: result);
+    }
+  }
+
+  @override
+  Future<void> enableEchoCancellationExternal(
+      {required bool enabled, required int audioSourceDelay}) async {
+    final apiType =
+        '${isOverrideClassName ? className : 'RtcEngine'}_enableEchoCancellationExternal_077cf5f';
+    final requestParam = createParams(
+        {'enabled': enabled, 'audioSourceDelay': audioSourceDelay});
+    final callApiResult = await irisMethodChannel.invokeMethod(
+        IrisMethodCall(apiType, jsonEncode(requestParam), buffers: null));
     if (callApiResult.irisReturnCode < 0) {
       throw AgoraRtcException(code: callApiResult.irisReturnCode);
     }

@@ -518,6 +518,62 @@ enum ErrorCodeType {
   /// 1501: No permission to use the camera. Please check whether camera permission is enabled.
   @JsonValue(1501)
   errVdmCameraNotAuthorized,
+
+  /// @nodoc
+  @JsonValue(1700)
+  errVideoeffectAssetInvalid,
+
+  /// @nodoc
+  @JsonValue(1701)
+  errVideoeffectSaveFailed,
+
+  /// @nodoc
+  @JsonValue(1702)
+  errVideoeffectEngineInvalid,
+
+  /// @nodoc
+  @JsonValue(1704)
+  errVideoeffectNodeNotActive,
+
+  /// @nodoc
+  @JsonValue(1705)
+  errVideoeffectInvalidParam,
+
+  /// @nodoc
+  @JsonValue(1706)
+  errVideoeffectNotSupported,
+
+  /// @nodoc
+  @JsonValue(1707)
+  errVideoeffectInvalidBundlePath,
+
+  /// @nodoc
+  @JsonValue(2007)
+  errAdmApplicationLoopback,
+
+  /// @nodoc
+  @JsonValue(2008)
+  errAdmApplicationLoopbackStopped,
+
+  /// @nodoc
+  @JsonValue(2009)
+  errAdmSystemLoopback,
+
+  /// @nodoc
+  @JsonValue(2010)
+  errAdmSystemLoopbackStopped,
+
+  /// @nodoc
+  @JsonValue(2011)
+  errAdmLoopbackNoPermission,
+
+  /// @nodoc
+  @JsonValue(2012)
+  errAdmLoopbackSilentDetected,
+
+  /// @nodoc
+  @JsonValue(2013)
+  errAdmLoopbackSilentRecovered,
 }
 
 /// @nodoc
@@ -5559,6 +5615,10 @@ enum FaceShapeArea {
   @JsonValue(108)
   faceShapeAreaChin,
 
+  /// @nodoc
+  @JsonValue(109)
+  faceShapeAreaFacesmall,
+
   /// (200): Eye area, used to achieve a bigger eye effect. Value range is [0, 100], default is 50. The larger the value, the more noticeable the adjustment.
   @JsonValue(200)
   faceShapeAreaEyescale,
@@ -5586,6 +5646,10 @@ enum FaceShapeArea {
   /// (206): Outer eye corner area, used to adjust the shape of the outer eye corner. Value range is [-100, 100], default is 0. The greater the absolute value, the more noticeable the adjustment; negative values indicate the opposite direction.
   @JsonValue(206)
   faceShapeAreaEyeoutercorner,
+
+  /// @nodoc
+  @JsonValue(207)
+  faceShapeAreaEyeangle,
 
   /// (300): Nose length area, used to elongate the nose. Value range is [-100, 100], default is 0. The greater the absolute value, the more noticeable the adjustment; negative values indicate the opposite direction.
   @JsonValue(300)

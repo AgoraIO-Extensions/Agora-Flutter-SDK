@@ -803,6 +803,7 @@ const _$MediaPlayerEventEnumMap = {
   MediaPlayerEvent.playerEventTryOpenSucceed: 17,
   MediaPlayerEvent.playerEventTryOpenFailed: 18,
   MediaPlayerEvent.playerEventHttpRedirect: 19,
+  MediaPlayerEvent.playerEventFirstFrameAfterSeek: 20,
 };
 
 MediaPlayerSourceObserverOnMetaDataJson
@@ -1017,46 +1018,6 @@ Map<String, dynamic>
   return val;
 }
 
-ScoreEventHandlerOnPitchJson _$ScoreEventHandlerOnPitchJsonFromJson(
-        Map<String, dynamic> json) =>
-    ScoreEventHandlerOnPitchJson(
-      internalSongCode: (json['internalSongCode'] as num?)?.toInt(),
-    );
-
-Map<String, dynamic> _$ScoreEventHandlerOnPitchJsonToJson(
-    ScoreEventHandlerOnPitchJson instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('internalSongCode', instance.internalSongCode);
-  return val;
-}
-
-ScoreEventHandlerOnLineScoreJson _$ScoreEventHandlerOnLineScoreJsonFromJson(
-        Map<String, dynamic> json) =>
-    ScoreEventHandlerOnLineScoreJson(
-      internalSongCode: (json['internalSongCode'] as num?)?.toInt(),
-    );
-
-Map<String, dynamic> _$ScoreEventHandlerOnLineScoreJsonToJson(
-    ScoreEventHandlerOnLineScoreJson instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('internalSongCode', instance.internalSongCode);
-  return val;
-}
-
 MusicContentCenterEventHandlerOnMusicChartsResultJson
     _$MusicContentCenterEventHandlerOnMusicChartsResultJsonFromJson(
             Map<String, dynamic> json) =>
@@ -1130,8 +1091,8 @@ MusicContentCenterEventHandlerOnLyricResultJson
             Map<String, dynamic> json) =>
         MusicContentCenterEventHandlerOnLyricResultJson(
           requestId: json['requestId'] as String?,
-          internalSongCode: (json['internalSongCode'] as num?)?.toInt(),
-          payload: json['payload'] as String?,
+          songCode: (json['songCode'] as num?)?.toInt(),
+          lyricUrl: json['lyricUrl'] as String?,
           reason: $enumDecodeNullable(
               _$MusicContentCenterStateReasonEnumMap, json['reason']),
         );
@@ -1147,36 +1108,8 @@ Map<String, dynamic> _$MusicContentCenterEventHandlerOnLyricResultJsonToJson(
   }
 
   writeNotNull('requestId', instance.requestId);
-  writeNotNull('internalSongCode', instance.internalSongCode);
-  writeNotNull('payload', instance.payload);
-  writeNotNull(
-      'reason', _$MusicContentCenterStateReasonEnumMap[instance.reason]);
-  return val;
-}
-
-MusicContentCenterEventHandlerOnLyricInfoResultJson
-    _$MusicContentCenterEventHandlerOnLyricInfoResultJsonFromJson(
-            Map<String, dynamic> json) =>
-        MusicContentCenterEventHandlerOnLyricInfoResultJson(
-          requestId: json['requestId'] as String?,
-          internalSongCode: (json['internalSongCode'] as num?)?.toInt(),
-          reason: $enumDecodeNullable(
-              _$MusicContentCenterStateReasonEnumMap, json['reason']),
-        );
-
-Map<String, dynamic>
-    _$MusicContentCenterEventHandlerOnLyricInfoResultJsonToJson(
-        MusicContentCenterEventHandlerOnLyricInfoResultJson instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('requestId', instance.requestId);
-  writeNotNull('internalSongCode', instance.internalSongCode);
+  writeNotNull('songCode', instance.songCode);
+  writeNotNull('lyricUrl', instance.lyricUrl);
   writeNotNull(
       'reason', _$MusicContentCenterStateReasonEnumMap[instance.reason]);
   return val;
@@ -1187,7 +1120,7 @@ MusicContentCenterEventHandlerOnSongSimpleInfoResultJson
             Map<String, dynamic> json) =>
         MusicContentCenterEventHandlerOnSongSimpleInfoResultJson(
           requestId: json['requestId'] as String?,
-          internalSongCode: (json['internalSongCode'] as num?)?.toInt(),
+          songCode: (json['songCode'] as num?)?.toInt(),
           simpleInfo: json['simpleInfo'] as String?,
           reason: $enumDecodeNullable(
               _$MusicContentCenterStateReasonEnumMap, json['reason']),
@@ -1205,7 +1138,7 @@ Map<String, dynamic>
   }
 
   writeNotNull('requestId', instance.requestId);
-  writeNotNull('internalSongCode', instance.internalSongCode);
+  writeNotNull('songCode', instance.songCode);
   writeNotNull('simpleInfo', instance.simpleInfo);
   writeNotNull(
       'reason', _$MusicContentCenterStateReasonEnumMap[instance.reason]);
@@ -1217,11 +1150,10 @@ MusicContentCenterEventHandlerOnPreLoadEventJson
             Map<String, dynamic> json) =>
         MusicContentCenterEventHandlerOnPreLoadEventJson(
           requestId: json['requestId'] as String?,
-          internalSongCode: (json['internalSongCode'] as num?)?.toInt(),
+          songCode: (json['songCode'] as num?)?.toInt(),
           percent: (json['percent'] as num?)?.toInt(),
-          payload: json['payload'] as String?,
-          state: $enumDecodeNullable(
-              _$MusicContentCenterStateEnumMap, json['state']),
+          lyricUrl: json['lyricUrl'] as String?,
+          state: $enumDecodeNullable(_$PreloadStateEnumMap, json['state']),
           reason: $enumDecodeNullable(
               _$MusicContentCenterStateReasonEnumMap, json['reason']),
         );
@@ -1237,38 +1169,34 @@ Map<String, dynamic> _$MusicContentCenterEventHandlerOnPreLoadEventJsonToJson(
   }
 
   writeNotNull('requestId', instance.requestId);
-  writeNotNull('internalSongCode', instance.internalSongCode);
+  writeNotNull('songCode', instance.songCode);
   writeNotNull('percent', instance.percent);
-  writeNotNull('payload', instance.payload);
-  writeNotNull('state', _$MusicContentCenterStateEnumMap[instance.state]);
+  writeNotNull('lyricUrl', instance.lyricUrl);
+  writeNotNull('state', _$PreloadStateEnumMap[instance.state]);
   writeNotNull(
       'reason', _$MusicContentCenterStateReasonEnumMap[instance.reason]);
   return val;
 }
 
-const _$MusicContentCenterStateEnumMap = {
-  MusicContentCenterState.kMusicContentCenterStatePreloadOk: 0,
-  MusicContentCenterState.kMusicContentCenterStatePreloadFailed: 1,
-  MusicContentCenterState.kMusicContentCenterStatePreloading: 2,
-  MusicContentCenterState.kMusicContentCenterStatePreloadRemoved: 3,
-  MusicContentCenterState.kMusicContentCenterStateStartScoreCompleted: 4,
-  MusicContentCenterState.kMusicContentCenterStateStartScoreFailed: 5,
+const _$PreloadStateEnumMap = {
+  PreloadState.kPreloadStateCompleted: 0,
+  PreloadState.kPreloadStateFailed: 1,
+  PreloadState.kPreloadStatePreloading: 2,
+  PreloadState.kPreloadStateRemoved: 3,
 };
 
-MusicContentCenterEventHandlerOnStartScoreResultJson
-    _$MusicContentCenterEventHandlerOnStartScoreResultJsonFromJson(
+MusicContentCenterEventHandlerOnExtResponseJson
+    _$MusicContentCenterEventHandlerOnExtResponseJsonFromJson(
             Map<String, dynamic> json) =>
-        MusicContentCenterEventHandlerOnStartScoreResultJson(
-          internalSongCode: (json['internalSongCode'] as num?)?.toInt(),
-          state: $enumDecodeNullable(
-              _$MusicContentCenterStateEnumMap, json['state']),
-          reason: $enumDecodeNullable(
-              _$MusicContentCenterStateReasonEnumMap, json['reason']),
+        MusicContentCenterEventHandlerOnExtResponseJson(
+          requestId: json['requestId'] as String?,
+          jsonOption: json['jsonOption'] as String?,
+          httpCode: (json['httpCode'] as num?)?.toInt(),
+          response: json['response'] as String?,
         );
 
-Map<String, dynamic>
-    _$MusicContentCenterEventHandlerOnStartScoreResultJsonToJson(
-        MusicContentCenterEventHandlerOnStartScoreResultJson instance) {
+Map<String, dynamic> _$MusicContentCenterEventHandlerOnExtResponseJsonToJson(
+    MusicContentCenterEventHandlerOnExtResponseJson instance) {
   final val = <String, dynamic>{};
 
   void writeNotNull(String key, dynamic value) {
@@ -1277,10 +1205,10 @@ Map<String, dynamic>
     }
   }
 
-  writeNotNull('internalSongCode', instance.internalSongCode);
-  writeNotNull('state', _$MusicContentCenterStateEnumMap[instance.state]);
-  writeNotNull(
-      'reason', _$MusicContentCenterStateReasonEnumMap[instance.reason]);
+  writeNotNull('requestId', instance.requestId);
+  writeNotNull('jsonOption', instance.jsonOption);
+  writeNotNull('httpCode', instance.httpCode);
+  writeNotNull('response', instance.response);
   return val;
 }
 
@@ -1471,6 +1399,20 @@ const _$ErrorCodeTypeEnumMap = {
   ErrorCodeType.errAdmStartRecording: 1012,
   ErrorCodeType.errAdmStopRecording: 1013,
   ErrorCodeType.errVdmCameraNotAuthorized: 1501,
+  ErrorCodeType.errVideoeffectAssetInvalid: 1700,
+  ErrorCodeType.errVideoeffectSaveFailed: 1701,
+  ErrorCodeType.errVideoeffectEngineInvalid: 1702,
+  ErrorCodeType.errVideoeffectNodeNotActive: 1704,
+  ErrorCodeType.errVideoeffectInvalidParam: 1705,
+  ErrorCodeType.errVideoeffectNotSupported: 1706,
+  ErrorCodeType.errVideoeffectInvalidBundlePath: 1707,
+  ErrorCodeType.errAdmApplicationLoopback: 2007,
+  ErrorCodeType.errAdmApplicationLoopbackStopped: 2008,
+  ErrorCodeType.errAdmSystemLoopback: 2009,
+  ErrorCodeType.errAdmSystemLoopbackStopped: 2010,
+  ErrorCodeType.errAdmLoopbackNoPermission: 2011,
+  ErrorCodeType.errAdmLoopbackSilentDetected: 2012,
+  ErrorCodeType.errAdmLoopbackSilentRecovered: 2013,
 };
 
 RtcEngineEventHandlerOnAudioQualityJson
