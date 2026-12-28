@@ -30,6 +30,8 @@ class _State extends State<MediaPlayer> {
   bool _isPause = true;
 
   int _seekPos = 0;
+  int _lastSeekAtMs = 0;
+  String _firstFrameAfterSeek = '';
   int _duration = 0;
   int _playoutVolume = 100;
   int _streamCount = 0;
@@ -137,6 +139,13 @@ class _State extends State<MediaPlayer> {
             (MediaPlayerEvent eventCode, int elapsedTime, String message) {
           logSink.log(
               '[onPlayerEvent] eventCode: $eventCode, elapsedTime: $elapsedTime, message: $message');
+          if (eventCode == MediaPlayerEvent.playerEventFirstFrameAfterSeek) {
+            final cost = DateTime.now().millisecondsSinceEpoch - _lastSeekAtMs;
+            setState(() {
+              _firstFrameAfterSeek =
+                  'first frame after seek: ${cost}ms (elapsedTime: $elapsedTime)';
+            });
+          }
         },
       ),
     );
@@ -248,6 +257,9 @@ class _State extends State<MediaPlayer> {
                             label: '${(_seekPos / 1000.round())} s',
                             onChanged: (double value) {
                               _seekPos = value.toInt();
+                              _lastSeekAtMs =
+                                  DateTime.now().millisecondsSinceEpoch;
+                              _firstFrameAfterSeek = '';
                               _mediaPlayerController.seek(_seekPos);
                               setState(() {});
                             }),
@@ -258,6 +270,9 @@ class _State extends State<MediaPlayer> {
                       ),
                     ],
                   ),
+                  if (_firstFrameAfterSeek.isNotEmpty)
+                    Text(_firstFrameAfterSeek,
+                        style: const TextStyle(fontSize: 10)),
                   const SizedBox(
                     height: 20,
                   ),

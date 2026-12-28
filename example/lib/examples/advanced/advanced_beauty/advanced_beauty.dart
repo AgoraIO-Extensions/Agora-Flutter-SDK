@@ -86,6 +86,17 @@ class _State extends State<AdvancedBeauty> with KeepRemoteVideoViewsMixin {
 
   VideoEffectObject? _videoEffectObject;
 
+  // Sticker node, string params and face shape areas (rtc_4.6.70.3)
+  final TextEditingController _stickerTemplateController =
+      TextEditingController();
+  final TextEditingController _strOptionController =
+      TextEditingController(text: 'sticker_effect_option');
+  final TextEditingController _strKeyController =
+      TextEditingController(text: 'path');
+  final TextEditingController _strParamController = TextEditingController();
+  FaceShapeArea _faceShapeArea = FaceShapeArea.faceShapeAreaFacesmall;
+  double _faceShapeAreaIntensity = 50;
+
   // ---- UI state ----
   bool _beautyEnabled = false;
   _BeautyTemplate _beautyTemplate = _BeautyTemplate.basic;
@@ -413,6 +424,76 @@ class _State extends State<AdvancedBeauty> with KeepRemoteVideoViewsMixin {
     }
   }
 
+  // ---- Sticker (STICKER node) / string param ----
+
+  Future<void> _addSticker() async {
+    if (_videoEffectObject == null) return;
+    try {
+      await _videoEffectObject!.addOrUpdateVideoEffect(
+        nodeId: VideoEffectNodeId.sticker.value(),
+        templateName: _stickerTemplateController.text,
+      );
+      logSink.log(
+          '[addOrUpdateVideoEffect] sticker template: ${_stickerTemplateController.text}');
+    } on AgoraRtcException catch (e) {
+      logSink.log('[addOrUpdateVideoEffect] sticker AgoraRtcException: '
+          '${e.code} ${_errorName(e.code)}');
+    }
+  }
+
+  Future<void> _removeSticker() async {
+    if (_videoEffectObject == null) return;
+    try {
+      await _videoEffectObject!
+          .removeVideoEffect(VideoEffectNodeId.sticker.value());
+      logSink.log('[removeVideoEffect] sticker removed');
+    } on AgoraRtcException catch (e) {
+      logSink.log('[removeVideoEffect] sticker AgoraRtcException: '
+          '${e.code} ${_errorName(e.code)}');
+    }
+  }
+
+  Future<void> _setStringParam() async {
+    if (_videoEffectObject == null) return;
+    try {
+      await _videoEffectObject!.setVideoEffectStringParam(
+        option: _strOptionController.text,
+        key: _strKeyController.text,
+        param: _strParamController.text,
+      );
+      logSink.log('[setVideoEffectStringParam] ${_strOptionController.text}.'
+          '${_strKeyController.text} = ${_strParamController.text}');
+    } on AgoraRtcException catch (e) {
+      logSink.log('[setVideoEffectStringParam] AgoraRtcException: '
+          '${e.code} ${_errorName(e.code)}');
+    }
+  }
+
+  Future<void> _applyFaceShapeArea() async {
+    try {
+      await _engine.setFaceShapeBeautyOptions(
+          enabled: true, options: const FaceShapeBeautyOptions());
+      await _engine.setFaceShapeAreaOptions(
+          options: FaceShapeAreaOptions(
+              shapeArea: _faceShapeArea,
+              shapeIntensity: _faceShapeAreaIntensity.round()));
+      logSink.log('[setFaceShapeAreaOptions] $_faceShapeArea '
+          'intensity: ${_faceShapeAreaIntensity.round()}');
+    } on AgoraRtcException catch (e) {
+      logSink.log('[setFaceShapeAreaOptions] AgoraRtcException: '
+          '${e.code} ${_errorName(e.code)}');
+    }
+  }
+
+  /// Error codes are returned as negative ints; map them to [ErrorCodeType]
+  /// so the new video effect error codes show up by name.
+  String _errorName(int code) {
+    for (final t in ErrorCodeType.values) {
+      if (t.value() == code.abs()) return t.toString();
+    }
+    return 'unknown';
+  }
+
   // ---- Channel ----
 
   Future<void> _joinChannel() async {
@@ -729,7 +810,81 @@ class _State extends State<AdvancedBeauty> with KeepRemoteVideoViewsMixin {
                 );
               },
             ),
+
+          const Divider(),
+
+          // ---- STICKER ----
+          const Text('Sticker (STICKER node)',
+              style: TextStyle(fontWeight: FontWeight.bold)),
+          TextField(
+            controller: _stickerTemplateController,
+            decoration:
+                const InputDecoration(hintText: 'Sticker template name'),
+          ),
+          Row(children: [
+            Expanded(
+              child: OutlinedButton(
+                  onPressed: _addSticker, child: const Text('Add Sticker')),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton(
+                  onPressed: _removeSticker,
+                  child: const Text('Remove Sticker')),
+            ),
+          ]),
+
+          const Divider(),
+
+          // ---- STRING PARAM ----
+          const Text('setVideoEffectStringParam',
+              style: TextStyle(fontWeight: FontWeight.bold)),
+          TextField(
+            controller: _strOptionController,
+            decoration: const InputDecoration(hintText: 'option'),
+          ),
+          TextField(
+            controller: _strKeyController,
+            decoration: const InputDecoration(hintText: 'key'),
+          ),
+          TextField(
+            controller: _strParamController,
+            decoration: const InputDecoration(hintText: 'param (string)'),
+          ),
+          OutlinedButton(
+              onPressed: _setStringParam,
+              child: const Text('Set String Param')),
         ],
+
+        const Divider(),
+
+        // ---- FACE SHAPE AREA (RtcEngine) ----
+        const Text('Face Shape Area (setFaceShapeAreaOptions)',
+            style: TextStyle(fontWeight: FontWeight.bold)),
+        DropdownButton<FaceShapeArea>(
+          isExpanded: true,
+          value: _faceShapeArea,
+          items: FaceShapeArea.values
+              .map((a) => DropdownMenuItem(
+                  value: a,
+                  child: Text(a.toString().split('.').last,
+                      style: const TextStyle(fontSize: 12))))
+              .toList(),
+          onChanged: (a) {
+            if (a == null) return;
+            setState(() => _faceShapeArea = a);
+          },
+        ),
+        _buildSlider(
+          label: 'shapeIntensity',
+          value: _faceShapeAreaIntensity,
+          min: -100,
+          max: 100,
+          onChanged: (v) => setState(() => _faceShapeAreaIntensity = v),
+        ),
+        OutlinedButton(
+            onPressed: _applyFaceShapeArea,
+            child: const Text('Apply Face Shape Area')),
       ],
     );
   }

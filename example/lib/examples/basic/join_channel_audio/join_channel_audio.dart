@@ -19,7 +19,7 @@ class JoinChannelAudio extends StatefulWidget {
 }
 
 class _State extends State<JoinChannelAudio> {
-  late final RtcEngine _engine;
+  late RtcEngine _engine;
   String channelId = config.channelId;
   final String _selectedUid = '';
   bool isJoined = false,
@@ -38,13 +38,18 @@ class _State extends State<JoinChannelAudio> {
   late final TextEditingController _selectedUidController;
   ChannelProfileType _channelProfileType =
       ChannelProfileType.channelProfileLiveBroadcasting;
-  late final RtcEngineEventHandler _rtcEngineEventHandler;
+  late RtcEngineEventHandler _rtcEngineEventHandler;
+  late final TextEditingController _engineParametersController;
+  late final TextEditingController _aecDelayController;
+  bool _externalAec = false;
 
   @override
   void initState() {
     super.initState();
     _controller = TextEditingController(text: channelId);
     _selectedUidController = TextEditingController(text: _selectedUid);
+    _engineParametersController = TextEditingController();
+    _aecDelayController = TextEditingController(text: '0');
     _initEngine();
   }
 
@@ -63,11 +68,16 @@ class _State extends State<JoinChannelAudio> {
     await _engine.release();
   }
 
-  Future<void> _initEngine() async {
+  Future<void> _initEngine({String? parameters}) async {
     _engine = createAgoraRtcEngine();
     await _engine.initialize(RtcEngineContext(
       appId: config.appId,
+      // Private parameters in a JSON string, applied while initializing.
+      parameters: (parameters?.isNotEmpty ?? false) ? parameters : null,
     ));
+    if (parameters?.isNotEmpty ?? false) {
+      logSink.log('[initialize] RtcEngineContext.parameters: $parameters');
+    }
 
     _rtcEngineEventHandler = RtcEngineEventHandler(
       onError: (ErrorCodeType err, String msg) {
@@ -105,6 +115,30 @@ class _State extends State<JoinChannelAudio> {
       profile: AudioProfileType.audioProfileDefault,
       scenario: AudioScenarioType.audioScenarioGameStreaming,
     );
+  }
+
+  Future<void> _reinitEngine() async {
+    _engine.unregisterEventHandler(_rtcEngineEventHandler);
+    await _engine.release();
+    setState(() {
+      _externalAec = false;
+    });
+    await _initEngine(parameters: _engineParametersController.text);
+  }
+
+  Future<void> _toggleExternalAec(bool enabled) async {
+    final delay = int.tryParse(_aecDelayController.text) ?? 0;
+    try {
+      await _engine.enableEchoCancellationExternal(
+          enabled: enabled, audioSourceDelay: delay);
+      logSink.log(
+          '[enableEchoCancellationExternal] enabled: $enabled audioSourceDelay: $delay');
+      setState(() {
+        _externalAec = enabled;
+      });
+    } on AgoraRtcException catch (e) {
+      logSink.log('[enableEchoCancellationExternal] error: ${e.code}');
+    }
   }
 
   _joinChannel() async {
@@ -258,6 +292,37 @@ class _State extends State<JoinChannelAudio> {
                 )
               ],
             ),
+            if (!kIsWeb) ...[
+              TextField(
+                controller: _engineParametersController,
+                enabled: !isJoined,
+                decoration: const InputDecoration(
+                    hintText:
+                        'RtcEngineContext.parameters, e.g. {"rtc.rdt_enable":true}'),
+              ),
+              ElevatedButton(
+                onPressed: isJoined ? null : _reinitEngine,
+                child: const Text('Re-initialize engine with parameters'),
+              ),
+              Row(
+                children: [
+                  const Text('External AEC'),
+                  Switch(
+                    value: _externalAec,
+                    onChanged: _toggleExternalAec,
+                  ),
+                  SizedBox(
+                    width: 120,
+                    child: TextField(
+                      controller: _aecDelayController,
+                      keyboardType: TextInputType.number,
+                      decoration:
+                          const InputDecoration(labelText: 'audioSourceDelay'),
+                    ),
+                  ),
+                ],
+              ),
+            ],
             if (kIsWeb) ...[
               TextField(
                 controller: _selectedUidController,

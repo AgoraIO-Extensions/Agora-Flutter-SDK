@@ -28,6 +28,8 @@ import 'join_multiple_channel/join_multiple_channel.dart';
 import 'media_player/media_player.dart';
 import 'media_recorder/media_recorder.dart';
 import 'precall_test/precall_test.dart';
+import 'push_audio_frame/push_audio_frame.dart';
+import 'rdt_message/rdt_message.dart';
 import 'process_audio_raw_data/process_audio_raw_data.dart';
 import 'process_video_raw_data/process_video_raw_data_export.dart';
 import 'send_metadata/send_metadata.dart';
@@ -55,6 +57,7 @@ final advanced = [
       'widget': const SetVideoEncoderConfiguration()
     },
   {'name': 'StreamMessage', 'widget': const StreamMessage()},
+  if (!kIsWeb) {'name': 'RdtMessage', 'widget': const RdtMessage()},
   if (!kIsWeb) {'name': 'VoiceChanger', 'widget': const VoiceChanger()},
   if (!kIsWeb)
     {
@@ -99,6 +102,7 @@ final advanced = [
   if (!kIsWeb) {'name': 'AudioSpectrum', 'widget': const AudioSpectrum()},
   if (!kIsWeb)
     {'name': 'MediaRecorder', 'widget': const MediaRecorderExample()},
+  if (!kIsWeb) {'name': 'PushAudioFrame', 'widget': const PushAudioFrame()},
   if (!kIsWeb) {'name': 'PushVideoFrame', 'widget': const PushVideoFrame()},
   if (!kIsWeb)
     {
