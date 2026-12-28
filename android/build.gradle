@@ -76,8 +76,8 @@ dependencies {
     // iris dependencies end
 
     // native dependencies start
-    api 'cn.shengwang.rtc:full-screen-sharing-special:4.7.1.120'
-    api 'cn.shengwang.rtc:shengwang-special-full:4.7.1.120'
+    api 'cn.shengwang.rtc:shengwang-special-full:4.7.1.120.TZ'
+    api 'cn.shengwang.rtc:full-screen-sharing-special:4.7.1.120.TZ'
     // native dependencies end
   }
 }
