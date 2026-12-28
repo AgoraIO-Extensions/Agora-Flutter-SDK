@@ -29,7 +29,7 @@ Pod::Spec.new do |s|
     # iris dependencies end
 
     # native dependencies start
-    s.dependency 'ShengwangRtcEngine_Special_iOS', '4.7.1.120'
+    s.dependency 'ShengwangRtcEngine_Special_iOS', '4.7.1.120.TZ'
     # native dependencies end
   end
   

@@ -13,7 +13,7 @@ let package = Package(
     ],
     dependencies: [
         // Native tag 4.7.1.120 uses four version components; pin its commit for SwiftPM.
-        .package(url: "https://github.com/Shengwang-Lab/ShengwangRtcEngine_macOS.git", revision: "481e0fc3d88b8101beeba4340d7ba2ba1dc64bec"),
+        .package(url: "https://github.com/Shengwang-Lab/ShengwangRtcEngine_macOS.git", exact: "4.7.1-rc1.120"),
     ],
     targets: [
         .target(

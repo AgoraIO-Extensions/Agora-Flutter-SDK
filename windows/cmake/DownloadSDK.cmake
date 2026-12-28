@@ -3,7 +3,7 @@ set(IRIS_SDK_DOWNLOAD_URL "https://download.agora.io/sdk/release/iris_4.7.1.120-
 # iris dependencies end
 
 # native dependencies start
-set(NATIVE_SDK_DOWNLOAD_URL "https://download.shengwang.cn/sdk/release/Shengwang_Native_SDK_for_Windows_rel.v4.7.1.120_34170_FULL_20261209_1831_1426122_external.zip")
+set(NATIVE_SDK_DOWNLOAD_URL "https://download.shengwang.cn/sdk/release/Shengwang_Native_SDK_for_Windows_rel.v4.7.1.120_34309_FULL_20261224_1556_1448835_external.zip")
 # native dependencies end
 
 function(download_and_extract URL TARGET_DIR EXTRACTED_DIR)

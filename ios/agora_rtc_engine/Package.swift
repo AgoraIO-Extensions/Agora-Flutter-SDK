@@ -12,7 +12,7 @@ let package = Package(
         .library(name: "agora-rtc-engine", targets: ["agora_rtc_engine"])
     ],
     dependencies: [
-        .package(url: "https://github.com/Shengwang-Lab/ShengwangRtcEngine_iOS.git", exact: "4.7.1-rc.120"),
+        .package(url: "https://github.com/Shengwang-Lab/ShengwangRtcEngine_iOS.git", exact: "4.7.1-rc1.120"),
     ],
     targets: [
         .target(

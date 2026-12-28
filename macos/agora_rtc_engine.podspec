@@ -27,7 +27,7 @@ A new flutter plugin project.
     # iris dependencies end
 
     # native dependencies start
-    s.dependency 'ShengwangRtcEngine_Special_macOS', '4.7.1.120.1'
+    s.dependency 'ShengwangRtcEngine_Special_macOS', '4.7.1.120.TZ'
     # native dependencies end
   end
 
