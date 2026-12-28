@@ -16,8 +16,8 @@ const path = require('path');
 const zlib = require('zlib');
 
 const IRIS_SDK_URL =
-  'https://download.agora.io/sdk/release/iris_4.6.70.122-dev.1_DCG_OHOS_Video_20260729_1027_76.zip';
-const IRIS_SDK_SHA256 = '8023a8a4fdfc8b467f031c4a7ebe0aed0d4291f84da46b1aaff43be4f267122d';
+  'https://download.agora.io/sdk/release/iris_4.6.70.3-dev.2_DCG_OHOS_Video_20261228_0849_80.zip';
+const IRIS_SDK_SHA256 = '0a8ae4ff6752eab61aac0b81cb18a91334bb9ac5fe7225228e127b33b5c16664';
 
 const HAR_DIR = path.join(__dirname, 'har');
 const RTC_HAR = path.join(HAR_DIR, 'AgoraRtcSdk.har');
