@@ -59,7 +59,9 @@ dev_dependencies:
 
 dependency_overrides:
   # The OHOS implementation still declares platform_interface ^3.11.2.
-  permission_handler_platform_interface: ^4.3.0
+  # Pinned: 4.5.0 and later require Dart >=3.12, newer than the Dart in the
+  # OHOS Flutter toolchain (3.35.8-ohos ships Dart 3.9).
+  permission_handler_platform_interface: 4.3.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
