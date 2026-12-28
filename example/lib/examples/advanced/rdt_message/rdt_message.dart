@@ -67,6 +67,13 @@ class _State extends State<RdtMessage> {
           '"rtc.media_control_message_enable":true}',
     ));
 
+    // Observed on OHOS (Native 4.6.70.3): with joinChannel, the RDT
+    // parameters in RtcEngineContext.parameters did not open an RDT session
+    // (with joinChannelEx they did), so set them once more.
+    await _engine.setParameters(
+        '{"rtc.rdt_enable":true,"rtc.rdt_auto_connect":true,'
+        '"rtc.media_control_message_enable":true}');
+
     _engine.registerEventHandler(RtcEngineEventHandler(
       onError: (ErrorCodeType err, String msg) {
         logSink.log('[onError] err: $err, msg: $msg');
