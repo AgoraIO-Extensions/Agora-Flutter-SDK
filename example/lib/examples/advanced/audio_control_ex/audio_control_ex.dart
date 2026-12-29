@@ -51,7 +51,8 @@ class _State extends State<AudioControlEx> {
   void initState() {
     super.initState();
     _channelController = TextEditingController(text: config.channelId);
-    _uidController = TextEditingController(text: '${config.uid}');
+    // joinChannelEx needs a non-zero local uid (0 returns -121).
+    _uidController = TextEditingController(text: '2001');
     _urlController = TextEditingController(
         text: 'https://download.agora.io/demo/test/Agora.io-Interactions.mp4');
     _initEngine();
@@ -143,17 +144,19 @@ class _State extends State<AudioControlEx> {
     if (!kIsWeb) {
       await Permission.microphone.request();
     }
-    await _engine.joinChannelEx(
-      token: config.token,
-      connection: RtcConnection(
-          channelId: _channelController.text,
-          localUid: int.tryParse(_uidController.text) ?? 0),
-      options: const ChannelMediaOptions(
-        clientRoleType: ClientRoleType.clientRoleBroadcaster,
-        publishMicrophoneTrack: true,
-        autoSubscribeAudio: true,
-      ),
-    );
+    await _run(
+        'joinChannelEx',
+        () => _engine.joinChannelEx(
+              token: config.token,
+              connection: RtcConnection(
+                  channelId: _channelController.text,
+                  localUid: int.tryParse(_uidController.text) ?? 0),
+              options: const ChannelMediaOptions(
+                clientRoleType: ClientRoleType.clientRoleBroadcaster,
+                publishMicrophoneTrack: true,
+                autoSubscribeAudio: true,
+              ),
+            ));
   }
 
   /// Runs [action], logs the call and the error code if it throws.
