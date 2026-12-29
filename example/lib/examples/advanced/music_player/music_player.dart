@@ -21,8 +21,9 @@ class _MusicPlayerExampleState extends State<MusicPlayerExample> {
   late TextEditingController _rtmTokenController;
   late TextEditingController _musicCenterAppIdController;
   late final TextEditingController _searchMusicController;
+  late final TextEditingController _extRequestController;
+  String _extRequestId = '';
   late final MusicContentCenter _musicContentCenter;
-  MusicContentCenterEventHandler? _musicContentCenterEventHandler;
   late final MusicPlayer _musicPlayer;
   late final MediaPlayerSourceObserver _mediaPlayerSourceObserver;
   Completer<void>? _preloadCompleted;
@@ -46,6 +47,7 @@ class _MusicPlayerExampleState extends State<MusicPlayerExample> {
     _rtmTokenController = TextEditingController();
     _musicCenterAppIdController = TextEditingController();
     _searchMusicController = TextEditingController();
+    _extRequestController = TextEditingController(text: '{"vendorId":1}');
 
     _initEngine();
   }
@@ -57,12 +59,7 @@ class _MusicPlayerExampleState extends State<MusicPlayerExample> {
   }
 
   Future<void> _dispose() async {
-    final musicContentCenterEventHandler = _musicContentCenterEventHandler;
-    if (musicContentCenterEventHandler != null) {
-      _musicContentCenter
-          .unregisterEventHandler(musicContentCenterEventHandler);
-      _musicContentCenterEventHandler = null;
-    }
+    _musicContentCenter.unregisterEventHandler();
     if (_isPlaying) {
       await _musicPlayer.stop();
       await _engine.destroyMediaPlayer(_musicPlayer);
@@ -216,7 +213,7 @@ class _MusicPlayerExampleState extends State<MusicPlayerExample> {
               _getLyricCompleted = Completer();
               await _musicContentCenter.preload(_selectedMusic.songCode!);
               _getLyricRequestId = await _musicContentCenter.getLyric(
-                  internalSongCode: _selectedMusic.songCode!);
+                  songCode: _selectedMusic.songCode!);
             } else {
               _preloadCompleted = null;
               _getLyricCompleted = null;
@@ -283,12 +280,12 @@ class _MusicPlayerExampleState extends State<MusicPlayerExample> {
 
   Future<void> _initMusicCenter() async {
     await _musicContentCenter.initialize(MusicContentCenterConfiguration(
-      // appId: _musicCenterAppIdController.text,
-      // token: _rtmTokenController.text,
-      // mccUid: 123,
+      appId: _musicCenterAppIdController.text,
+      token: _rtmTokenController.text,
+      mccUid: 123,
     ));
 
-    final musicContentCenterEventHandler = MusicContentCenterEventHandler(
+    _musicContentCenter.registerEventHandler(MusicContentCenterEventHandler(
       onMusicChartsResult: (String requestId, List<MusicChartInfo> result,
           MusicContentCenterStateReason errorCode) {
         logSink.log(
@@ -317,16 +314,18 @@ class _MusicPlayerExampleState extends State<MusicPlayerExample> {
           });
         }
       },
-      onPreLoadEvent: (String requestId,
-          int internalSongCode,
-          int percent,
-          String payload,
-          MusicContentCenterState state,
-          MusicContentCenterStateReason reason) {
+      onPreLoadEvent: (
+        String requestId,
+        int songCode,
+        int percent,
+        String lyricUrl,
+        PreloadState status,
+        MusicContentCenterStateReason errorCode,
+      ) {
         logSink.log(
-            '[onPreLoadEvent], requestId: $requestId internalSongCode: $internalSongCode, percent: $percent state: $state, reason: $reason');
-        if (_selectedMusic.songCode == internalSongCode &&
-            state == MusicContentCenterState.kMusicContentCenterStateStartScoreCompleted) {
+            '[onPreLoadEvent], requestId: $requestId songCode: $songCode, percent: $percent status: $status, errorCode: $errorCode, lyricUrl: $lyricUrl');
+        if (_selectedMusic.songCode == songCode &&
+            status == PreloadState.kPreloadStateCompleted) {
           _preloadCompleted?.complete();
           _preloadCompleted = null;
         }
@@ -344,9 +343,12 @@ class _MusicPlayerExampleState extends State<MusicPlayerExample> {
           _getLyricCompleted = null;
         }
       },
-    );
-    _musicContentCenterEventHandler = musicContentCenterEventHandler;
-    _musicContentCenter.registerEventHandler(musicContentCenterEventHandler);
+      onExtResponse:
+          (String requestId, String jsonOption, int httpCode, String response) {
+        logSink.log(
+            '[onExtResponse], requestId: $requestId (sent: $_extRequestId) jsonOption: $jsonOption httpCode: $httpCode response: $response');
+      },
+    ));
 
     _musicPlayer = (await _musicContentCenter.createMusicPlayer())!;
 
@@ -466,6 +468,26 @@ class _MusicPlayerExampleState extends State<MusicPlayerExample> {
                     }
                   : null,
               child: const Text('SearchMusic'),
+            ),
+            TextField(
+              controller: _extRequestController,
+              decoration: const InputDecoration(
+                  hintText: 'sendExtRequest jsonOption (needs vendorId)'),
+            ),
+            ElevatedButton(
+              onPressed: _initRtmToken
+                  ? () async {
+                      try {
+                        _extRequestId = await _musicContentCenter
+                            .sendExtRequest(_extRequestController.text);
+                        logSink
+                            .log('[sendExtRequest] requestId: $_extRequestId');
+                      } catch (e) {
+                        logSink.log('[sendExtRequest] error: $e');
+                      }
+                    }
+                  : null,
+              child: const Text('SendExtRequest'),
             ),
             TextField(
               controller: _controller,

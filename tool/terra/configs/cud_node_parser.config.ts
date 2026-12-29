@@ -946,6 +946,54 @@ const updateNodes = [
       },
     },
   },
+  // agora::media::IMediaEngine::pushCaptureAudioFrame
+  // IAudioFrameObserver::AudioFrame* is not resolved by the parser; same type as pushAudioFrame.
+  {
+    node: {
+      __TYPE: CXXTYPE.Variable,
+      name: "frame",
+      namespaces: ["agora", "media"],
+      parent_name: "pushCaptureAudioFrame",
+    },
+    updated: {
+      __TYPE: CXXTYPE.Variable,
+      name: "frame",
+      namespaces: ["agora", "media"],
+      parent_name: "pushCaptureAudioFrame",
+      type: {
+        __TYPE: CXXTYPE.SimpleType,
+        is_builtin_type: false,
+        is_const: true,
+        kind: SimpleTypeKind.pointer_t,
+        name: "IAudioFrameObserverBase::AudioFrame",
+        source: "const IAudioFrameObserverBase::AudioFrame*",
+      },
+    },
+  },
+  // agora::media::IMediaEngine::pushReverseAudioFrame
+  // IAudioFrameObserver::AudioFrame* is not resolved by the parser; same type as pushAudioFrame.
+  {
+    node: {
+      __TYPE: CXXTYPE.Variable,
+      name: "frame",
+      namespaces: ["agora", "media"],
+      parent_name: "pushReverseAudioFrame",
+    },
+    updated: {
+      __TYPE: CXXTYPE.Variable,
+      name: "frame",
+      namespaces: ["agora", "media"],
+      parent_name: "pushReverseAudioFrame",
+      type: {
+        __TYPE: CXXTYPE.SimpleType,
+        is_builtin_type: false,
+        is_const: true,
+        kind: SimpleTypeKind.pointer_t,
+        name: "IAudioFrameObserverBase::AudioFrame",
+        source: "const IAudioFrameObserverBase::AudioFrame*",
+      },
+    },
+  },
   // agora::media::IMediaEngine::pullAudioFrame
   {
     node: {

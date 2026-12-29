@@ -114,6 +114,44 @@ class MediaEngineImpl implements MediaEngine {
   }
 
   @override
+  Future<void> pushCaptureAudioFrame(AudioFrame frame) async {
+    final apiType =
+        '${isOverrideClassName ? className : 'MediaEngine'}_pushCaptureAudioFrame_28bed4b';
+    final requestParam = createParams({'frame': frame.toJson()});
+    final List<Uint8List> buffers = [];
+    buffers.addAll(frame.collectBufferList());
+    final callApiResult = await irisMethodChannel.invokeMethod(
+        IrisMethodCall(apiType, jsonEncode(requestParam), buffers: buffers));
+    if (callApiResult.irisReturnCode < 0) {
+      throw AgoraRtcException(code: callApiResult.irisReturnCode);
+    }
+    final rm = callApiResult.data;
+    final result = rm['result'];
+    if (result < 0) {
+      throw AgoraRtcException(code: result);
+    }
+  }
+
+  @override
+  Future<void> pushReverseAudioFrame(AudioFrame frame) async {
+    final apiType =
+        '${isOverrideClassName ? className : 'MediaEngine'}_pushReverseAudioFrame_28bed4b';
+    final requestParam = createParams({'frame': frame.toJson()});
+    final List<Uint8List> buffers = [];
+    buffers.addAll(frame.collectBufferList());
+    final callApiResult = await irisMethodChannel.invokeMethod(
+        IrisMethodCall(apiType, jsonEncode(requestParam), buffers: buffers));
+    if (callApiResult.irisReturnCode < 0) {
+      throw AgoraRtcException(code: callApiResult.irisReturnCode);
+    }
+    final rm = callApiResult.data;
+    final result = rm['result'];
+    if (result < 0) {
+      throw AgoraRtcException(code: result);
+    }
+  }
+
+  @override
   Future<void> pullAudioFrame(AudioFrame frame) async {
     final apiType =
         '${isOverrideClassName ? className : 'MediaEngine'}_pullAudioFrame_2c74a9c';

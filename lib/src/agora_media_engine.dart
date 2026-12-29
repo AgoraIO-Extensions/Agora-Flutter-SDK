@@ -94,6 +94,12 @@ abstract class MediaEngine {
   /// When the method call succeeds, there is no return value; when fails, the AgoraRtcException exception is thrown. You need to catch the exception and handle it accordingly. See [Error Codes](https://docs.agora.io/en/video-calling/troubleshooting/error-codes) for details and resolution suggestions.
   Future<void> pushAudioFrame({required AudioFrame frame, int trackId = 0});
 
+  /// @nodoc
+  Future<void> pushCaptureAudioFrame(AudioFrame frame);
+
+  /// @nodoc
+  Future<void> pushReverseAudioFrame(AudioFrame frame);
+
   /// Pulls remote audio data.
   ///
   /// After calling this method, the app actively pulls the decoded and mixed remote audio data for playback. This method and the onPlaybackAudioFrame callback can both be used to get the mixed remote audio playback data. After calling setExternalAudioSink to enable external audio rendering, the app can no longer get data from the onPlaybackAudioFrame callback. Therefore, choose between this method and the onPlaybackAudioFrame callback based on your actual business needs. The processing mechanisms differ, with the following distinctions:

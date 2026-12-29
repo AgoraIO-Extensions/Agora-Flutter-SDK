@@ -203,23 +203,6 @@ class MusicContentCenterPreloadJson implements AgoraSerializable {
 }
 
 @JsonSerializable(explicitToJson: true, includeIfNull: false)
-class MusicContentCenterGetCumulativeScoreDataJson
-    implements AgoraSerializable {
-  const MusicContentCenterGetCumulativeScoreDataJson(this.cumulativeScoreData);
-
-  @JsonKey(name: 'cumulativeScoreData')
-  final CumulativeScoreData cumulativeScoreData;
-
-  factory MusicContentCenterGetCumulativeScoreDataJson.fromJson(
-          Map<String, dynamic> json) =>
-      _$MusicContentCenterGetCumulativeScoreDataJsonFromJson(json);
-
-  @override
-  Map<String, dynamic> toJson() =>
-      _$MusicContentCenterGetCumulativeScoreDataJsonToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true, includeIfNull: false)
 class MusicContentCenterGetCachesJson implements AgoraSerializable {
   const MusicContentCenterGetCachesJson(this.cacheInfo);
 
@@ -246,22 +229,6 @@ class MusicContentCenterGetLyricJson implements AgoraSerializable {
 
   @override
   Map<String, dynamic> toJson() => _$MusicContentCenterGetLyricJsonToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true, includeIfNull: false)
-class MusicContentCenterGetLyricInfoJson implements AgoraSerializable {
-  const MusicContentCenterGetLyricInfoJson(this.requestId);
-
-  @JsonKey(name: 'requestId')
-  final String requestId;
-
-  factory MusicContentCenterGetLyricInfoJson.fromJson(
-          Map<String, dynamic> json) =>
-      _$MusicContentCenterGetLyricInfoJsonFromJson(json);
-
-  @override
-  Map<String, dynamic> toJson() =>
-      _$MusicContentCenterGetLyricInfoJsonToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true, includeIfNull: false)
@@ -294,6 +261,22 @@ class MusicContentCenterGetInternalSongCodeJson implements AgoraSerializable {
   @override
   Map<String, dynamic> toJson() =>
       _$MusicContentCenterGetInternalSongCodeJsonToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true, includeIfNull: false)
+class MusicContentCenterSendExtRequestJson implements AgoraSerializable {
+  const MusicContentCenterSendExtRequestJson(this.requestId);
+
+  @JsonKey(name: 'requestId')
+  final String requestId;
+
+  factory MusicContentCenterSendExtRequestJson.fromJson(
+          Map<String, dynamic> json) =>
+      _$MusicContentCenterSendExtRequestJsonFromJson(json);
+
+  @override
+  Map<String, dynamic> toJson() =>
+      _$MusicContentCenterSendExtRequestJsonToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true, includeIfNull: false)

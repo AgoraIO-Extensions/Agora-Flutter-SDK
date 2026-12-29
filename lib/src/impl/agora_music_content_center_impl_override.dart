@@ -193,8 +193,7 @@ class MusicContentCenterImpl extends binding.MusicContentCenterImpl
   }
 
   @override
-  void unregisterEventHandler(
-      MusicContentCenterEventHandler eventHandler) async {
+  void unregisterEventHandler() async {
     if (_musicContentCenterEventHandler == null) return;
     final eventHandlerWrapper =
         MusicContentCenterEventHandlerWrapper(_musicContentCenterEventHandler!);

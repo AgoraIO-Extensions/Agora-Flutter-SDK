@@ -4,26 +4,26 @@ part 'agora_music_content_center.g.dart';
 
 /// @nodoc
 @JsonEnum(alwaysCreate: true)
-enum MusicContentCenterVendorID {
+enum MusicContentCenterVendorId {
   /// @nodoc
   @JsonValue(1)
-  kMusicContentCenterVendorDefault,
+  kMusicContentCenterVendorIdYjx,
 
   /// @nodoc
   @JsonValue(2)
-  kMusicContentCenterVendor2,
+  kMusicContentCenterVendorIdTme,
 }
 
 /// @nodoc
-extension MusicContentCenterVendorIDExt on MusicContentCenterVendorID {
+extension MusicContentCenterVendorIdExt on MusicContentCenterVendorId {
   /// @nodoc
-  static MusicContentCenterVendorID fromValue(int value) {
-    return $enumDecode(_$MusicContentCenterVendorIDEnumMap, value);
+  static MusicContentCenterVendorId fromValue(int value) {
+    return $enumDecode(_$MusicContentCenterVendorIdEnumMap, value);
   }
 
   /// @nodoc
   int value() {
-    return _$MusicContentCenterVendorIDEnumMap[this]!;
+    return _$MusicContentCenterVendorIdEnumMap[this]!;
   }
 }
 
@@ -58,42 +58,34 @@ extension MusicPlayModeExt on MusicPlayMode {
 
 /// @nodoc
 @JsonEnum(alwaysCreate: true)
-enum MusicContentCenterState {
+enum PreloadState {
   /// @nodoc
   @JsonValue(0)
-  kMusicContentCenterStatePreloadOk,
+  kPreloadStateCompleted,
 
   /// @nodoc
   @JsonValue(1)
-  kMusicContentCenterStatePreloadFailed,
+  kPreloadStateFailed,
 
   /// @nodoc
   @JsonValue(2)
-  kMusicContentCenterStatePreloading,
+  kPreloadStatePreloading,
 
   /// @nodoc
   @JsonValue(3)
-  kMusicContentCenterStatePreloadRemoved,
-
-  /// @nodoc
-  @JsonValue(4)
-  kMusicContentCenterStateStartScoreCompleted,
-
-  /// @nodoc
-  @JsonValue(5)
-  kMusicContentCenterStateStartScoreFailed,
+  kPreloadStateRemoved,
 }
 
 /// @nodoc
-extension MusicContentCenterStateExt on MusicContentCenterState {
+extension PreloadStateExt on PreloadState {
   /// @nodoc
-  static MusicContentCenterState fromValue(int value) {
-    return $enumDecode(_$MusicContentCenterStateEnumMap, value);
+  static PreloadState fromValue(int value) {
+    return $enumDecode(_$PreloadStateEnumMap, value);
   }
 
   /// @nodoc
   int value() {
-    return _$MusicContentCenterStateEnumMap[this]!;
+    return _$PreloadStateEnumMap[this]!;
   }
 }
 
@@ -178,14 +170,6 @@ enum MusicCacheStatusType {
   /// @nodoc
   @JsonValue(1)
   musicCacheStatusTypeCaching,
-
-  /// @nodoc
-  @JsonValue(2)
-  musicCacheStatusTypeNoCached,
-
-  /// @nodoc
-  @JsonValue(3)
-  musicCacheStatusTypeNoResource,
 }
 
 /// @nodoc
@@ -205,19 +189,15 @@ extension MusicCacheStatusTypeExt on MusicCacheStatusType {
 @JsonSerializable(explicitToJson: true, includeIfNull: false)
 class MusicCacheInfo implements AgoraSerializable {
   /// @nodoc
-  const MusicCacheInfo({this.songCode, this.musicStatus, this.lyricStatus});
+  const MusicCacheInfo({this.songCode, this.status});
 
   /// @nodoc
   @JsonKey(name: 'songCode')
   final int? songCode;
 
   /// @nodoc
-  @JsonKey(name: 'musicStatus')
-  final MusicCacheStatusType? musicStatus;
-
-  /// @nodoc
-  @JsonKey(name: 'lyricStatus')
-  final MusicCacheStatusType? lyricStatus;
+  @JsonKey(name: 'status')
+  final MusicCacheStatusType? status;
 
   /// @nodoc
   factory MusicCacheInfo.fromJson(Map<String, dynamic> json) =>
@@ -382,289 +362,15 @@ abstract class MusicCollection {
 }
 
 /// @nodoc
-@JsonEnum(alwaysCreate: true)
-enum LyricSourceType {
-  /// @nodoc
-  @JsonValue(0)
-  kLyricSourceXml,
-
-  /// @nodoc
-  @JsonValue(1)
-  kLyricSourceLrc,
-
-  /// @nodoc
-  @JsonValue(2)
-  kLyricSourceLrcWithPitches,
-
-  /// @nodoc
-  @JsonValue(3)
-  kLyricSourceKrc,
-}
-
-/// @nodoc
-extension LyricSourceTypeExt on LyricSourceType {
-  /// @nodoc
-  static LyricSourceType fromValue(int value) {
-    return $enumDecode(_$LyricSourceTypeEnumMap, value);
-  }
-
-  /// @nodoc
-  int value() {
-    return _$LyricSourceTypeEnumMap[this]!;
-  }
-}
-
-/// @nodoc
-@JsonEnum(alwaysCreate: true)
-enum ScoreLevel {
-  /// @nodoc
-  @JsonValue(1)
-  kScoreLevel1,
-
-  /// @nodoc
-  @JsonValue(2)
-  kScoreLevel2,
-
-  /// @nodoc
-  @JsonValue(3)
-  kScoreLevel3,
-
-  /// @nodoc
-  @JsonValue(4)
-  kScoreLevel4,
-
-  /// @nodoc
-  @JsonValue(5)
-  kScoreLevel5,
-}
-
-/// @nodoc
-extension ScoreLevelExt on ScoreLevel {
-  /// @nodoc
-  static ScoreLevel fromValue(int value) {
-    return $enumDecode(_$ScoreLevelEnumMap, value);
-  }
-
-  /// @nodoc
-  int value() {
-    return _$ScoreLevelEnumMap[this]!;
-  }
-}
-
-/// @nodoc
-abstract class Word {
-  /// @nodoc
-  Future<int> getBegin();
-
-  /// @nodoc
-  Future<int> getDuration();
-
-  /// @nodoc
-  Future<double> getRefPitch();
-
-  /// @nodoc
-  Future<String> getWord();
-
-  /// @nodoc
-  Future<int> getScore();
-}
-
-/// @nodoc
-abstract class Sentence {
-  /// @nodoc
-  Future<String> getContent();
-
-  /// @nodoc
-  Future<int> getBegin();
-
-  /// @nodoc
-  Future<int> getDuration();
-
-  /// @nodoc
-  Future<Word?> getWord(int index);
-
-  /// @nodoc
-  Future<int> getWordCount();
-
-  /// @nodoc
-  Future<int> getScore();
-}
-
-/// @nodoc
-abstract class LyricInfo {
-  /// @nodoc
-  Future<String> getName();
-
-  /// @nodoc
-  Future<String> getSinger();
-
-  /// @nodoc
-  Future<int> getPreludeEndPosition();
-
-  /// @nodoc
-  Future<int> getDuration();
-
-  /// @nodoc
-  Future<bool> getHasPitch();
-
-  /// @nodoc
-  Future<LyricSourceType> getSourceType();
-
-  /// @nodoc
-  Future<Sentence?> getSentence(int index);
-
-  /// @nodoc
-  Future<int> getSentenceCount();
-}
-
-/// @nodoc
-@JsonSerializable(explicitToJson: true, includeIfNull: false)
-class RawScoreData implements AgoraSerializable {
-  /// @nodoc
-  const RawScoreData({this.progressInMs, this.speakerPitch, this.pitchScore});
-
-  /// @nodoc
-  @JsonKey(name: 'progressInMs')
-  final int? progressInMs;
-
-  /// @nodoc
-  @JsonKey(name: 'speakerPitch')
-  final double? speakerPitch;
-
-  /// @nodoc
-  @JsonKey(name: 'pitchScore')
-  final double? pitchScore;
-
-  /// @nodoc
-  factory RawScoreData.fromJson(Map<String, dynamic> json) =>
-      _$RawScoreDataFromJson(json);
-
-  @override
-  Map<String, dynamic> toJson() => _$RawScoreDataToJson(this);
-}
-
-/// @nodoc
-@JsonSerializable(explicitToJson: true, includeIfNull: false)
-class LineScoreData implements AgoraSerializable {
-  /// @nodoc
-  const LineScoreData(
-      {this.progressInMs,
-      this.index,
-      this.totalLines,
-      this.pitchScore,
-      this.cumulativePitchScore,
-      this.energyScore});
-
-  /// @nodoc
-  @JsonKey(name: 'progressInMs')
-  final int? progressInMs;
-
-  /// @nodoc
-  @JsonKey(name: 'index')
-  final int? index;
-
-  /// @nodoc
-  @JsonKey(name: 'totalLines')
-  final int? totalLines;
-
-  /// @nodoc
-  @JsonKey(name: 'pitchScore')
-  final double? pitchScore;
-
-  /// @nodoc
-  @JsonKey(name: 'cumulativePitchScore')
-  final double? cumulativePitchScore;
-
-  /// @nodoc
-  @JsonKey(name: 'energyScore')
-  final double? energyScore;
-
-  /// @nodoc
-  factory LineScoreData.fromJson(Map<String, dynamic> json) =>
-      _$LineScoreDataFromJson(json);
-
-  @override
-  Map<String, dynamic> toJson() => _$LineScoreDataToJson(this);
-}
-
-/// @nodoc
-@JsonSerializable(explicitToJson: true, includeIfNull: false)
-class CumulativeScoreData implements AgoraSerializable {
-  /// @nodoc
-  const CumulativeScoreData(
-      {this.progressInMs, this.cumulativePitchScore, this.energyScore});
-
-  /// @nodoc
-  @JsonKey(name: 'progressInMs')
-  final int? progressInMs;
-
-  /// @nodoc
-  @JsonKey(name: 'cumulativePitchScore')
-  final double? cumulativePitchScore;
-
-  /// @nodoc
-  @JsonKey(name: 'energyScore')
-  final double? energyScore;
-
-  /// @nodoc
-  factory CumulativeScoreData.fromJson(Map<String, dynamic> json) =>
-      _$CumulativeScoreDataFromJson(json);
-
-  @override
-  Map<String, dynamic> toJson() => _$CumulativeScoreDataToJson(this);
-}
-
-/// @nodoc
-@JsonEnum(alwaysCreate: true)
-enum ChargeMode {
-  /// @nodoc
-  @JsonValue(1)
-  kChargeModeMonthly,
-
-  /// @nodoc
-  @JsonValue(2)
-  kChargeModeOnce,
-}
-
-/// @nodoc
-extension ChargeModeExt on ChargeMode {
-  /// @nodoc
-  static ChargeMode fromValue(int value) {
-    return $enumDecode(_$ChargeModeEnumMap, value);
-  }
-
-  /// @nodoc
-  int value() {
-    return _$ChargeModeEnumMap[this]!;
-  }
-}
-
-/// @nodoc
-class ScoreEventHandler {
-  /// @nodoc
-  const ScoreEventHandler({
-    this.onPitch,
-    this.onLineScore,
-  });
-
-  /// @nodoc
-  final RawScoreData Function(int internalSongCode)? onPitch;
-
-  /// @nodoc
-  final LineScoreData Function(int internalSongCode)? onLineScore;
-}
-
-/// @nodoc
 class MusicContentCenterEventHandler {
   /// @nodoc
   const MusicContentCenterEventHandler({
     this.onMusicChartsResult,
     this.onMusicCollectionResult,
     this.onLyricResult,
-    this.onLyricInfoResult,
     this.onSongSimpleInfoResult,
     this.onPreLoadEvent,
-    this.onStartScoreResult,
+    this.onExtResponse,
   });
 
   /// @nodoc
@@ -676,32 +382,26 @@ class MusicContentCenterEventHandler {
       MusicContentCenterStateReason reason)? onMusicCollectionResult;
 
   /// @nodoc
-  final void Function(String requestId, int internalSongCode, String payload,
+  final void Function(String requestId, int songCode, String lyricUrl,
       MusicContentCenterStateReason reason)? onLyricResult;
 
   /// @nodoc
-  final void Function(
-      String requestId,
-      int internalSongCode,
-      LyricInfo lyricInfo,
-      MusicContentCenterStateReason reason)? onLyricInfoResult;
-
-  /// @nodoc
-  final void Function(String requestId, int internalSongCode, String simpleInfo,
+  final void Function(String requestId, int songCode, String simpleInfo,
       MusicContentCenterStateReason reason)? onSongSimpleInfoResult;
 
   /// @nodoc
   final void Function(
       String requestId,
-      int internalSongCode,
+      int songCode,
       int percent,
-      String payload,
-      MusicContentCenterState state,
+      String lyricUrl,
+      PreloadState state,
       MusicContentCenterStateReason reason)? onPreLoadEvent;
 
   /// @nodoc
-  final void Function(int internalSongCode, MusicContentCenterState state,
-      MusicContentCenterStateReason reason)? onStartScoreResult;
+  final void Function(
+          String requestId, String jsonOption, int httpCode, String response)?
+      onExtResponse;
 }
 
 /// @nodoc
@@ -709,19 +409,27 @@ class MusicContentCenterEventHandler {
 class MusicContentCenterConfiguration implements AgoraSerializable {
   /// @nodoc
   const MusicContentCenterConfiguration(
-      {this.maxCacheSize, this.scoreEventHandler, this.audioFrameObserver});
+      {this.appId, this.token, this.mccUid, this.maxCacheSize, this.mccDomain});
+
+  /// @nodoc
+  @JsonKey(name: 'appId')
+  final String? appId;
+
+  /// @nodoc
+  @JsonKey(name: 'token')
+  final String? token;
+
+  /// @nodoc
+  @JsonKey(name: 'mccUid')
+  final int? mccUid;
 
   /// @nodoc
   @JsonKey(name: 'maxCacheSize')
   final int? maxCacheSize;
 
   /// @nodoc
-  @JsonKey(name: 'scoreEventHandler', ignore: true)
-  final ScoreEventHandler? scoreEventHandler;
-
-  /// @nodoc
-  @JsonKey(name: 'audioFrameObserver', ignore: true)
-  final AudioFrameObserver? audioFrameObserver;
+  @JsonKey(name: 'mccDomain')
+  final String? mccDomain;
 
   /// @nodoc
   factory MusicContentCenterConfiguration.fromJson(Map<String, dynamic> json) =>
@@ -730,96 +438,6 @@ class MusicContentCenterConfiguration implements AgoraSerializable {
   @override
   Map<String, dynamic> toJson() =>
       _$MusicContentCenterConfigurationToJson(this);
-}
-
-/// @nodoc
-@JsonSerializable(explicitToJson: true, includeIfNull: false)
-class MusicContentCenterVendorDefaultConfiguration
-    implements AgoraSerializable {
-  /// @nodoc
-  const MusicContentCenterVendorDefaultConfiguration(
-      {this.appId, this.token, this.userId, this.mccDomain});
-
-  /// @nodoc
-  @JsonKey(name: 'appId')
-  final String? appId;
-
-  /// @nodoc
-  @JsonKey(name: 'token')
-  final String? token;
-
-  /// @nodoc
-  @JsonKey(name: 'userId')
-  final String? userId;
-
-  /// @nodoc
-  @JsonKey(name: 'mccDomain')
-  final String? mccDomain;
-
-  /// @nodoc
-  factory MusicContentCenterVendorDefaultConfiguration.fromJson(
-          Map<String, dynamic> json) =>
-      _$MusicContentCenterVendorDefaultConfigurationFromJson(json);
-
-  @override
-  Map<String, dynamic> toJson() =>
-      _$MusicContentCenterVendorDefaultConfigurationToJson(this);
-}
-
-/// @nodoc
-@JsonSerializable(explicitToJson: true, includeIfNull: false)
-class MusicContentCenterVendor2Configuration implements AgoraSerializable {
-  /// @nodoc
-  const MusicContentCenterVendor2Configuration(
-      {this.appId,
-      this.appKey,
-      this.token,
-      this.userId,
-      this.roomId,
-      this.deviceId,
-      this.urlTokenExpireTime,
-      this.chargeMode});
-
-  /// @nodoc
-  @JsonKey(name: 'appId')
-  final String? appId;
-
-  /// @nodoc
-  @JsonKey(name: 'appKey')
-  final String? appKey;
-
-  /// @nodoc
-  @JsonKey(name: 'token')
-  final String? token;
-
-  /// @nodoc
-  @JsonKey(name: 'userId')
-  final String? userId;
-
-  /// @nodoc
-  @JsonKey(name: 'roomId')
-  final String? roomId;
-
-  /// @nodoc
-  @JsonKey(name: 'deviceId')
-  final String? deviceId;
-
-  /// @nodoc
-  @JsonKey(name: 'urlTokenExpireTime')
-  final int? urlTokenExpireTime;
-
-  /// @nodoc
-  @JsonKey(name: 'chargeMode')
-  final int? chargeMode;
-
-  /// @nodoc
-  factory MusicContentCenterVendor2Configuration.fromJson(
-          Map<String, dynamic> json) =>
-      _$MusicContentCenterVendor2ConfigurationFromJson(json);
-
-  @override
-  Map<String, dynamic> toJson() =>
-      _$MusicContentCenterVendor2ConfigurationToJson(this);
 }
 
 /// @nodoc
@@ -837,16 +455,7 @@ abstract class MusicContentCenter {
   Future<void> initialize(MusicContentCenterConfiguration configuration);
 
   /// @nodoc
-  Future<void> addVendor(
-      {required MusicContentCenterVendorID vendorId,
-      required String jsonVendorConfig});
-
-  /// @nodoc
-  Future<void> removeVendor(MusicContentCenterVendorID vendorId);
-
-  /// @nodoc
-  Future<void> renewToken(
-      {required MusicContentCenterVendorID vendorId, required String token});
+  Future<void> renewToken(String token);
 
   /// @nodoc
   Future<void> release();
@@ -855,7 +464,7 @@ abstract class MusicContentCenter {
   void registerEventHandler(MusicContentCenterEventHandler eventHandler);
 
   /// @nodoc
-  void unregisterEventHandler(MusicContentCenterEventHandler eventHandler);
+  void unregisterEventHandler();
 
   /// @nodoc
   Future<MusicPlayer?> createMusicPlayer();
@@ -884,52 +493,24 @@ abstract class MusicContentCenter {
   Future<String> preload(int songCode);
 
   /// @nodoc
-  void registerScoreEventHandler(ScoreEventHandler scoreEventHandler);
-
-  /// @nodoc
-  void unregisterScoreEventHandler(ScoreEventHandler scoreEventHandler);
-
-  /// @nodoc
-  Future<void> setScoreLevel(ScoreLevel level);
-
-  /// @nodoc
-  Future<void> startScore(int internalSongCode);
-
-  /// @nodoc
-  Future<void> stopScore();
-
-  /// @nodoc
-  Future<void> pauseScore();
-
-  /// @nodoc
-  Future<void> resumeScore();
-
-  /// @nodoc
-  Future<CumulativeScoreData> getCumulativeScoreData();
-
-  /// @nodoc
-  Future<void> removeCache(int internalSongCode);
+  Future<void> removeCache(int songCode);
 
   /// @nodoc
   Future<List<MusicCacheInfo>> getCaches(int cacheInfoSize);
 
   /// @nodoc
-  Future<bool> isPreloaded(int internalSongCode);
+  Future<bool> isPreloaded(int songCode);
 
   /// @nodoc
-  Future<String> getLyric(
-      {required int internalSongCode,
-      LyricSourceType lyricType = LyricSourceType.kLyricSourceXml});
+  Future<String> getLyric({required int songCode, int lyricType = 0});
 
   /// @nodoc
-  Future<String> getLyricInfo(int internalSongCode);
-
-  /// @nodoc
-  Future<String> getSongSimpleInfo(int internalSongCode);
+  Future<String> getSongSimpleInfo(int songCode);
 
   /// @nodoc
   Future<int> getInternalSongCode(
-      {required MusicContentCenterVendorID vendorId,
-      required String songCode,
-      required String jsonOption});
+      {required int songCode, required String jsonOption});
+
+  /// @nodoc
+  Future<String> sendExtRequest(String jsonOption);
 }

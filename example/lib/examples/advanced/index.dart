@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:agora_rtc_engine_example/components/config_override.dart';
 import 'package:agora_rtc_engine_example/examples/advanced/music_player/music_player.dart';
 import 'package:agora_rtc_engine_example/examples/advanced/picture_in_picture/picture_in_picture.dart';
 import 'package:agora_rtc_engine_example/examples/advanced/push_video_frame/push_video_frame.dart';
@@ -19,15 +20,19 @@ import 'package:agora_rtc_engine_example/examples/advanced/stream_message/stream
 import 'package:agora_rtc_engine_example/examples/advanced/take_snapshot/take_snapshot.dart';
 import 'package:flutter/foundation.dart';
 
+import 'audio_control_ex/audio_control_ex.dart';
 import 'audio_effect_mixing/audio_effect_mixing.dart';
 import 'audio_spectrum/audio_spectrum.dart';
 import 'channel_media_relay/channel_media_relay.dart';
 import 'device_manager/device_manager.dart';
 import 'enable_virtualbackground/enable_virtualbackground.dart';
+import 'get_parameters/get_parameters.dart';
 import 'join_multiple_channel/join_multiple_channel.dart';
 import 'media_player/media_player.dart';
 import 'media_recorder/media_recorder.dart';
 import 'precall_test/precall_test.dart';
+import 'push_audio_frame/push_audio_frame.dart';
+import 'rdt_message/rdt_message.dart';
 import 'process_audio_raw_data/process_audio_raw_data.dart';
 import 'process_video_raw_data/process_video_raw_data_export.dart';
 import 'send_metadata/send_metadata.dart';
@@ -38,6 +43,8 @@ import 'voice_changer/voice_changer.dart';
 /// Data source for advanced examples
 final advanced = [
   {'name': 'Advanced'},
+  if (!kIsWeb && ExampleConfigOverride().isInternalTesting)
+    {'name': 'GetParameters', 'widget': const GetParameters()},
   if (!kIsWeb)
     {'name': 'AudioEffectMixing', 'widget': const AudioEffectMixing()},
   if (!kIsWeb)
@@ -55,6 +62,8 @@ final advanced = [
       'widget': const SetVideoEncoderConfiguration()
     },
   {'name': 'StreamMessage', 'widget': const StreamMessage()},
+  if (!kIsWeb) {'name': 'RdtMessage', 'widget': const RdtMessage()},
+  if (!kIsWeb) {'name': 'AudioControlEx', 'widget': const AudioControlEx()},
   if (!kIsWeb) {'name': 'VoiceChanger', 'widget': const VoiceChanger()},
   if (!kIsWeb)
     {
@@ -99,6 +108,7 @@ final advanced = [
   if (!kIsWeb) {'name': 'AudioSpectrum', 'widget': const AudioSpectrum()},
   if (!kIsWeb)
     {'name': 'MediaRecorder', 'widget': const MediaRecorderExample()},
+  if (!kIsWeb) {'name': 'PushAudioFrame', 'widget': const PushAudioFrame()},
   if (!kIsWeb) {'name': 'PushVideoFrame', 'widget': const PushVideoFrame()},
   if (!kIsWeb)
     {

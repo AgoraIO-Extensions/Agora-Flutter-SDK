@@ -1388,6 +1388,7 @@ class ChannelMediaOptions implements AgoraSerializable {
       this.publishFourthScreenTrack,
       this.publishCustomAudioTrack,
       this.publishCustomAudioTrackId,
+      this.publishCustomAudioTrackAec,
       this.publishCustomVideoTrack,
       this.publishEncodedVideoTrack,
       this.publishMediaPlayerAudioTrack,
@@ -1469,6 +1470,10 @@ class ChannelMediaOptions implements AgoraSerializable {
   /// ID of the custom audio track to be published. Default is 0. You can get the custom audio track ID via the createCustomAudioTrack method.
   @JsonKey(name: 'publishCustomAudioTrackId')
   final int? publishCustomAudioTrackId;
+
+  /// @nodoc
+  @JsonKey(name: 'publishCustomAudioTrackAec')
+  final bool? publishCustomAudioTrackAec;
 
   /// Sets whether to publish custom captured video: true : Publish the custom captured video. false : Do not publish the custom captured video.
   @JsonKey(name: 'publishCustomVideoTrack')
@@ -2020,7 +2025,7 @@ class RtcEngineEventHandler {
   /// Since Available since v6.6.2. You can use this callback to get the reason for the local video event.
   ///
   /// * [source] Type of video source. See VideoSourceType.
-  /// * [event] Type of local video event. See LocalVideoEventType.
+  /// * [event] Type of local video event: localVideoEventTypeScreenCaptureWindowHidden : The screen capture window is hidden. localVideoEventTypeScreenCaptureWindowRecoverFromHidden : The screen capture window recovers from the hidden state. localVideoEventTypeScreenCaptureStoppedByUser : Screen capture is stopped by the user. localVideoEventTypeScreenCaptureSystemInternalError : A system internal error occurs during screen capture. localVideoEventTypeCameraFocalLengthApplied : The requested wide-angle or ultra-wide-angle camera is applied. localVideoEventTypeCameraFocalLengthFallbackToDefault : The requested wide-angle or ultra-wide-angle camera cannot be opened, and the SDK falls back to the default camera.
   final void Function(VideoSourceType source, LocalVideoEventType event)?
       onLocalVideoEvent;
 
@@ -2865,6 +2870,10 @@ abstract class VideoEffectObject {
   Future<void> performVideoEffectAction(
       {required int nodeId, required VideoEffectAction actionId});
 
+  /// @nodoc
+  Future<void> setVideoEffectStringParam(
+      {required String option, required String key, required String param});
+
   /// Sets a float parameter for a video effect.
   ///
   /// Since Available since v6.6.2.
@@ -2962,6 +2971,10 @@ enum VideoEffectNodeId {
   /// (4): Filter effect node.
   @JsonValue(1 << 2)
   filter,
+
+  /// @nodoc
+  @JsonValue(1 << 3)
+  sticker,
 }
 
 /// @nodoc
@@ -3018,7 +3031,8 @@ class RtcEngineContext implements AgoraSerializable {
       this.threadPriority,
       this.useExternalEglContext,
       this.domainLimit,
-      this.autoRegisterAgoraExtensions});
+      this.autoRegisterAgoraExtensions,
+      this.parameters});
 
   /// The App ID issued by Agora to the app developer. Only apps using the same App ID can join the same channel for communication or live streaming. One App ID can only be used to create one RtcEngine. To change the App ID, you must first call release to destroy the current RtcEngine and then create a new one.
   @JsonKey(name: 'appId')
@@ -3061,6 +3075,10 @@ class RtcEngineContext implements AgoraSerializable {
   /// Whether to automatically register Agora extensions when initializing RtcEngine : true : (default) Automatically register Agora extensions when initializing RtcEngine. false : Do not register Agora extensions when initializing RtcEngine. You need to call enableExtension to register the Agora extensions.
   @JsonKey(name: 'autoRegisterAgoraExtensions')
   final bool? autoRegisterAgoraExtensions;
+
+  /// @nodoc
+  @JsonKey(name: 'parameters')
+  final String? parameters;
 
   /// @nodoc
   factory RtcEngineContext.fromJson(Map<String, dynamic> json) =>
@@ -5063,6 +5081,10 @@ abstract class RtcEngine {
   /// When the method call succeeds, there is no return value; when fails, the AgoraRtcException exception is thrown. You need to catch the exception and handle it accordingly. See [Error Codes](https://docs.agora.io/en/video-calling/troubleshooting/error-codes) for details and resolution suggestions.
   Future<void> enableDualStreamMode(
       {required bool enabled, SimulcastStreamConfig? streamConfig});
+
+  /// @nodoc
+  Future<void> enableEchoCancellationExternal(
+      {required bool enabled, required int audioSourceDelay});
 
   /// Sets the dual-stream mode on the sender and configures the low-quality video stream.
   ///
