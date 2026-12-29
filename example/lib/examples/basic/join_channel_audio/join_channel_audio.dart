@@ -40,8 +40,7 @@ class _State extends State<JoinChannelAudio> {
       ChannelProfileType.channelProfileLiveBroadcasting;
   late RtcEngineEventHandler _rtcEngineEventHandler;
   late final TextEditingController _engineParametersController;
-  late final TextEditingController _aecDelayController;
-  bool _externalAec = false;
+  bool _recordingSignalMuted = false;
 
   @override
   void initState() {
@@ -49,7 +48,6 @@ class _State extends State<JoinChannelAudio> {
     _controller = TextEditingController(text: channelId);
     _selectedUidController = TextEditingController(text: _selectedUid);
     _engineParametersController = TextEditingController();
-    _aecDelayController = TextEditingController(text: '0');
     _initEngine();
   }
 
@@ -120,25 +118,7 @@ class _State extends State<JoinChannelAudio> {
   Future<void> _reinitEngine() async {
     _engine.unregisterEventHandler(_rtcEngineEventHandler);
     await _engine.release();
-    setState(() {
-      _externalAec = false;
-    });
     await _initEngine(parameters: _engineParametersController.text);
-  }
-
-  Future<void> _toggleExternalAec(bool enabled) async {
-    final delay = int.tryParse(_aecDelayController.text) ?? 0;
-    try {
-      await _engine.enableEchoCancellationExternal(
-          enabled: enabled, audioSourceDelay: delay);
-      logSink.log(
-          '[enableEchoCancellationExternal] enabled: $enabled audioSourceDelay: $delay');
-      setState(() {
-        _externalAec = enabled;
-      });
-    } on AgoraRtcException catch (e) {
-      logSink.log('[enableEchoCancellationExternal] error: ${e.code}');
-    }
   }
 
   _joinChannel() async {
@@ -304,24 +284,6 @@ class _State extends State<JoinChannelAudio> {
                 onPressed: isJoined ? null : _reinitEngine,
                 child: const Text('Re-initialize engine with parameters'),
               ),
-              Row(
-                children: [
-                  const Text('External AEC'),
-                  Switch(
-                    value: _externalAec,
-                    onChanged: _toggleExternalAec,
-                  ),
-                  SizedBox(
-                    width: 120,
-                    child: TextField(
-                      controller: _aecDelayController,
-                      keyboardType: TextInputType.number,
-                      decoration:
-                          const InputDecoration(labelText: 'audioSourceDelay'),
-                    ),
-                  ),
-                ],
-              ),
             ],
             if (kIsWeb) ...[
               TextField(
@@ -393,6 +355,22 @@ class _State extends State<JoinChannelAudio> {
                       onPressed: isJoined ? _toggleAudioRecording : null,
                       child: Text(
                           '${_isAudioRecording ? 'Stop' : 'Start'} Audio Recording'),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        const Text('muteRecordingSignal'),
+                        Switch(
+                          value: _recordingSignalMuted,
+                          onChanged: isJoined
+                              ? (v) async {
+                                  await _engine.muteRecordingSignal(v);
+                                  logSink.log('[muteRecordingSignal] $v');
+                                  setState(() => _recordingSignalMuted = v);
+                                }
+                              : null,
+                        ),
+                      ],
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,

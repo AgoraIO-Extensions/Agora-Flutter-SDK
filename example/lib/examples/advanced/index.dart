@@ -29,7 +29,6 @@ import 'media_player/media_player.dart';
 import 'media_recorder/media_recorder.dart';
 import 'precall_test/precall_test.dart';
 import 'push_audio_frame/push_audio_frame.dart';
-import 'rdt_message/rdt_message.dart';
 import 'process_audio_raw_data/process_audio_raw_data.dart';
 import 'process_video_raw_data/process_video_raw_data_export.dart';
 import 'send_metadata/send_metadata.dart';
@@ -57,7 +56,6 @@ final advanced = [
       'widget': const SetVideoEncoderConfiguration()
     },
   {'name': 'StreamMessage', 'widget': const StreamMessage()},
-  if (!kIsWeb) {'name': 'RdtMessage', 'widget': const RdtMessage()},
   if (!kIsWeb) {'name': 'VoiceChanger', 'widget': const VoiceChanger()},
   if (!kIsWeb)
     {
