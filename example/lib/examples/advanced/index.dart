@@ -19,6 +19,7 @@ import 'package:agora_rtc_engine_example/examples/advanced/stream_message/stream
 import 'package:agora_rtc_engine_example/examples/advanced/take_snapshot/take_snapshot.dart';
 import 'package:flutter/foundation.dart';
 
+import 'audio_control_ex/audio_control_ex.dart';
 import 'audio_effect_mixing/audio_effect_mixing.dart';
 import 'audio_spectrum/audio_spectrum.dart';
 import 'channel_media_relay/channel_media_relay.dart';
@@ -29,6 +30,7 @@ import 'media_player/media_player.dart';
 import 'media_recorder/media_recorder.dart';
 import 'precall_test/precall_test.dart';
 import 'push_audio_frame/push_audio_frame.dart';
+import 'rdt_message/rdt_message.dart';
 import 'process_audio_raw_data/process_audio_raw_data.dart';
 import 'process_video_raw_data/process_video_raw_data_export.dart';
 import 'send_metadata/send_metadata.dart';
@@ -56,6 +58,8 @@ final advanced = [
       'widget': const SetVideoEncoderConfiguration()
     },
   {'name': 'StreamMessage', 'widget': const StreamMessage()},
+  if (!kIsWeb) {'name': 'RdtMessage', 'widget': const RdtMessage()},
+  if (!kIsWeb) {'name': 'AudioControlEx', 'widget': const AudioControlEx()},
   if (!kIsWeb) {'name': 'VoiceChanger', 'widget': const VoiceChanger()},
   if (!kIsWeb)
     {

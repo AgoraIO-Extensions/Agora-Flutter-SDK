@@ -19,7 +19,7 @@ class JoinChannelAudio extends StatefulWidget {
 }
 
 class _State extends State<JoinChannelAudio> {
-  late RtcEngine _engine;
+  late final RtcEngine _engine;
   String channelId = config.channelId;
   final String _selectedUid = '';
   bool isJoined = false,
@@ -38,16 +38,13 @@ class _State extends State<JoinChannelAudio> {
   late final TextEditingController _selectedUidController;
   ChannelProfileType _channelProfileType =
       ChannelProfileType.channelProfileLiveBroadcasting;
-  late RtcEngineEventHandler _rtcEngineEventHandler;
-  late final TextEditingController _engineParametersController;
-  bool _recordingSignalMuted = false;
+  late final RtcEngineEventHandler _rtcEngineEventHandler;
 
   @override
   void initState() {
     super.initState();
     _controller = TextEditingController(text: channelId);
     _selectedUidController = TextEditingController(text: _selectedUid);
-    _engineParametersController = TextEditingController();
     _initEngine();
   }
 
@@ -66,16 +63,11 @@ class _State extends State<JoinChannelAudio> {
     await _engine.release();
   }
 
-  Future<void> _initEngine({String? parameters}) async {
+  Future<void> _initEngine() async {
     _engine = createAgoraRtcEngine();
     await _engine.initialize(RtcEngineContext(
       appId: config.appId,
-      // Private parameters in a JSON string, applied while initializing.
-      parameters: (parameters?.isNotEmpty ?? false) ? parameters : null,
     ));
-    if (parameters?.isNotEmpty ?? false) {
-      logSink.log('[initialize] RtcEngineContext.parameters: $parameters');
-    }
 
     _rtcEngineEventHandler = RtcEngineEventHandler(
       onError: (ErrorCodeType err, String msg) {
@@ -113,12 +105,6 @@ class _State extends State<JoinChannelAudio> {
       profile: AudioProfileType.audioProfileDefault,
       scenario: AudioScenarioType.audioScenarioGameStreaming,
     );
-  }
-
-  Future<void> _reinitEngine() async {
-    _engine.unregisterEventHandler(_rtcEngineEventHandler);
-    await _engine.release();
-    await _initEngine(parameters: _engineParametersController.text);
   }
 
   _joinChannel() async {
@@ -272,19 +258,6 @@ class _State extends State<JoinChannelAudio> {
                 )
               ],
             ),
-            if (!kIsWeb) ...[
-              TextField(
-                controller: _engineParametersController,
-                enabled: !isJoined,
-                decoration: const InputDecoration(
-                    hintText:
-                        'RtcEngineContext.parameters, e.g. {"rtc.rdt_enable":true}'),
-              ),
-              ElevatedButton(
-                onPressed: isJoined ? null : _reinitEngine,
-                child: const Text('Re-initialize engine with parameters'),
-              ),
-            ],
             if (kIsWeb) ...[
               TextField(
                 controller: _selectedUidController,
@@ -355,22 +328,6 @@ class _State extends State<JoinChannelAudio> {
                       onPressed: isJoined ? _toggleAudioRecording : null,
                       child: Text(
                           '${_isAudioRecording ? 'Stop' : 'Start'} Audio Recording'),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        const Text('muteRecordingSignal'),
-                        Switch(
-                          value: _recordingSignalMuted,
-                          onChanged: isJoined
-                              ? (v) async {
-                                  await _engine.muteRecordingSignal(v);
-                                  logSink.log('[muteRecordingSignal] $v');
-                                  setState(() => _recordingSignalMuted = v);
-                                }
-                              : null,
-                        ),
-                      ],
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,

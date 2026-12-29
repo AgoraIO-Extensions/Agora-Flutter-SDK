@@ -32,8 +32,6 @@ class _State extends State<VoiceChanger> {
   Map selectedReverbKey = ReverbKeyOptions[0];
 
   double _voicePitchValue = 0.5;
-  AudioAinsMode _ainsMode = AudioAinsMode.ainsModeBalanced;
-  bool _ainsEnabled = false;
   double bandGainValue = 0;
   double reverbValue = 1;
 
@@ -323,24 +321,6 @@ class _State extends State<VoiceChanger> {
             await _engine.setLocalVoicePitch(_voicePitchValue);
           },
           child: const Text('setLocalVoicePitch'),
-        ),
-        Row(
-          children: [
-            const Text('setAINSMode'),
-            Switch(
-              value: _ainsEnabled,
-              onChanged: (v) async {
-                await _engine.setAINSMode(enabled: v, mode: _ainsMode);
-                logSink.log('[setAINSMode] enabled: $v mode: $_ainsMode');
-                setState(() => _ainsEnabled = v);
-              },
-            ),
-          ],
-        ),
-        _createDropdownButton<AudioAinsMode>(
-          AudioAinsMode.values,
-          () => _ainsMode,
-          (v) => setState(() => _ainsMode = v!),
         ),
       ],
     );

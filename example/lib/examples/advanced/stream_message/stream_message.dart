@@ -10,15 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 /// StreamMessage Example
-///
-/// Data stream messages (createDataStream / sendStreamMessage), plus the two
-/// binary message channels added in 4.6: reliable data transmission (RDT,
-/// sendRdtMessage) and media control messages (sendMediaControlMessage).
-/// Both are off by default. This page turns them on with
-/// `rtc.rdt_enable` / `rtc.rdt_auto_connect` / `rtc.media_control_message_enable`;
-/// RDT needs the same parameters at the remote end, the remote user online and
-/// the local user a broadcaster, and only works after
-/// [RtcEngineEventHandler.onRdtStateChanged] reports [RdtState.rdtStateOpened].
 class StreamMessage extends StatefulWidget {
   /// Construct the [StreamMessage]
   const StreamMessage({Key? key}) : super(key: key);
@@ -33,11 +24,6 @@ class _State extends State<StreamMessage> with KeepRemoteVideoViewsMixin {
   bool isJoined = false;
   late final TextEditingController _channelIdController;
   final TextEditingController _controller = TextEditingController();
-  final TextEditingController _remoteUidController = TextEditingController();
-  final TextEditingController _bytesController =
-      TextEditingController(text: '41 00 ff e9');
-  RdtStreamType _rdtStreamType = RdtStreamType.rdtStreamCmd;
-  final Map<int, RdtState> _rdtState = {};
 
   @override
   void initState() {
@@ -57,20 +43,12 @@ class _State extends State<StreamMessage> with KeepRemoteVideoViewsMixin {
     await _engine.release();
   }
 
-  static const _binaryMessageParameters =
-      '{"rtc.rdt_enable":true,"rtc.rdt_auto_connect":true,'
-      '"rtc.media_control_message_enable":true}';
-
   Future<void> _initEngine() async {
     _engine = createAgoraRtcEngine();
     await _engine.initialize(RtcEngineContext(
       appId: config.appId,
       channelProfile: ChannelProfileType.channelProfileLiveBroadcasting,
-      parameters: _binaryMessageParameters,
     ));
-    // With joinChannel, RtcEngineContext.parameters alone does not open RDT
-    // (NMS-32589), so set the parameters once more.
-    await _engine.setParameters(_binaryMessageParameters);
 
     _engine.registerEventHandler(RtcEngineEventHandler(
       onError: (ErrorCodeType err, String msg) {
@@ -101,26 +79,6 @@ class _State extends State<StreamMessage> with KeepRemoteVideoViewsMixin {
         logSink.log(
             '[onStreamMessageError] connection: ${connection.toJson()} remoteUid: $remoteUid, streamId: $streamId, code: $code, missed: $missed, cached: $cached');
       },
-      onUserJoined: (RtcConnection connection, int remoteUid, int elapsed) {
-        if (_remoteUidController.text.isEmpty) {
-          _remoteUidController.text = '$remoteUid';
-        }
-      },
-      onRdtStateChanged:
-          (RtcConnection connection, int userId, RdtState state) {
-        logSink.log('[onRdtStateChanged] userId: $userId state: $state');
-        setState(() => _rdtState[userId] = state);
-      },
-      onRdtMessage: (RtcConnection connection, int userId, RdtStreamType type,
-          Uint8List data, int length) {
-        logSink.log('[onRdtMessage] userId: $userId type: $type '
-            'data: ${_hex(data)} length: $length');
-      },
-      onMediaControlMessage:
-          (RtcConnection connection, int userId, Uint8List data, int length) {
-        logSink.log('[onMediaControlMessage] userId: $userId '
-            'data: ${_hex(data)} length: $length');
-      },
     ));
 
     // enable video module and set up video encoding configs
@@ -147,46 +105,6 @@ class _State extends State<StreamMessage> with KeepRemoteVideoViewsMixin {
 
   Future<void> _leaveChannel() async {
     await _engine.leaveChannel();
-    setState(_rdtState.clear);
-  }
-
-  static String _hex(Uint8List data) =>
-      data.map((b) => b.toRadixString(16).padLeft(2, '0')).join(' ');
-
-  /// Parses hex bytes such as `41 00 ff e9`, so that 0x00 / 0xff payloads can
-  /// be sent.
-  Uint8List? _bytes() {
-    final bytes = <int>[];
-    for (final p in _bytesController.text.trim().split(RegExp(r'[\s,]+'))) {
-      if (p.isEmpty) continue;
-      final v = int.tryParse(p, radix: 16);
-      if (v == null || v < 0 || v > 0xff) return null;
-      bytes.add(v);
-    }
-    return bytes.isEmpty ? null : Uint8List.fromList(bytes);
-  }
-
-  Future<void> _sendBinary({required bool rdt}) async {
-    final api = rdt ? 'sendRdtMessage' : 'sendMediaControlMessage';
-    final uid = int.tryParse(_remoteUidController.text);
-    final data = _bytes();
-    if (uid == null || data == null) {
-      logSink.log('[$api] invalid remote uid or hex bytes');
-      return;
-    }
-    try {
-      if (rdt) {
-        await _engine.sendRdtMessage(
-            uid: uid, type: _rdtStreamType, data: data, length: data.length);
-      } else {
-        await _engine.sendMediaControlMessage(
-            uid: uid, data: data, length: data.length);
-      }
-      logSink.log('[$api] to $uid: ${_hex(data)}');
-    } on AgoraRtcException catch (e) {
-      logSink.log(
-          '[$api] error: ${e.code} (RDT state of $uid: ${_rdtState[uid]})');
-    }
   }
 
   Future<void> _showMyDialog(int uid, int streamId, String data) async {
@@ -290,58 +208,7 @@ class _State extends State<StreamMessage> with KeepRemoteVideoViewsMixin {
                     child: const Text('Send'),
                   ),
                 ],
-              ),
-            if (isJoined && !kIsWeb) ...[
-              Text(
-                  'RDT state: ${_rdtState.entries.map((e) => '${e.key}: ${e.value.name}').join(', ')}'),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _remoteUidController,
-                      keyboardType: TextInputType.number,
-                      decoration:
-                          const InputDecoration(labelText: 'Remote uid'),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    flex: 2,
-                    child: TextField(
-                      controller: _bytesController,
-                      decoration: const InputDecoration(labelText: 'Hex bytes'),
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  DropdownButton<RdtStreamType>(
-                    value: _rdtStreamType,
-                    items: const [
-                      DropdownMenuItem(
-                          value: RdtStreamType.rdtStreamCmd,
-                          child: Text('CMD')),
-                      DropdownMenuItem(
-                          value: RdtStreamType.rdtStreamData,
-                          child: Text('DATA')),
-                    ],
-                    onChanged: (v) {
-                      if (v != null) setState(() => _rdtStreamType = v);
-                    },
-                  ),
-                  const SizedBox(width: 8),
-                  ElevatedButton(
-                    onPressed: () => _sendBinary(rdt: true),
-                    child: const Text('sendRdtMessage'),
-                  ),
-                ],
-              ),
-              ElevatedButton(
-                onPressed: () => _sendBinary(rdt: false),
-                child: const Text('sendMediaControlMessage'),
-              ),
-            ],
+              )
           ],
         );
       },

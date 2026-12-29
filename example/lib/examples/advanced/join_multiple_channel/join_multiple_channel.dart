@@ -39,8 +39,6 @@ class _State extends State<JoinMultipleChannel> {
   final Set<String> _mutedRemoteAudio = {};
   final Set<String> _mutedRemoteVideo = {};
   final Set<String> _audioVolumeIndicationEnabled = {};
-  final Set<String> _mutedAllRemoteAudio = {};
-  final Set<String> _audienceConnections = {};
   String _lastExOperation = 'Not run';
   bool? _lastExOperationSucceeded;
 
@@ -266,15 +264,8 @@ class _State extends State<JoinMultipleChannel> {
     final prefix = '${_connectionMediaKey(connection)}:';
     _mutedLocalAudio.remove(_connectionMediaKey(connection));
     _audioVolumeIndicationEnabled.remove(_connectionMediaKey(connection));
-    _mutedAllRemoteAudio.remove(_connectionMediaKey(connection));
-    _audienceConnections.remove(_connectionMediaKey(connection));
     _mutedRemoteAudio.removeWhere((key) => key.startsWith(prefix));
     _mutedRemoteVideo.removeWhere((key) => key.startsWith(prefix));
-  }
-
-  bool _isSelectedIn(Set<String> keys) {
-    final connection = _selectedConnection();
-    return connection != null && keys.contains(_connectionMediaKey(connection));
   }
 
   bool _isSelectedLocalAudioMuted() {
@@ -336,23 +327,18 @@ class _State extends State<JoinMultipleChannel> {
     logSink.log('[Ex] Failed: $message');
   }
 
-  /// Turns the volume indication of the selected connection on (200 ms) or
-  /// off (interval 0).
-  Future<void> _toggleSelectedAudioVolumeIndication() async {
+  Future<void> _enableSelectedAudioVolumeIndication() async {
     final connection = _selectedConnection();
     if (connection == null) {
       _reportExInputError(
           'enableAudioVolumeIndicationEx requires a joined rendered channel');
       return;
     }
-    final key = _connectionMediaKey(connection);
-    final enable = !_audioVolumeIndicationEnabled.contains(key);
-    final interval = enable ? 200 : 0;
     final succeeded = await _runExOperation(
-      operation: 'enableAudioVolumeIndicationEx interval=$interval',
+      operation: 'enableAudioVolumeIndicationEx',
       connection: connection,
       action: () => _engine.enableAudioVolumeIndicationEx(
-        interval: interval,
+        interval: 200,
         smooth: 3,
         reportVad: false,
         connection: connection,
@@ -360,65 +346,7 @@ class _State extends State<JoinMultipleChannel> {
     );
     if (succeeded && mounted) {
       setState(() {
-        enable
-            ? _audioVolumeIndicationEnabled.add(key)
-            : _audioVolumeIndicationEnabled.remove(key);
-      });
-    }
-  }
-
-  Future<void> _toggleSelectedAllRemoteAudio() async {
-    final connection = _selectedConnection();
-    if (connection == null) {
-      _reportExInputError(
-          'muteAllRemoteAudioStreamsEx requires a joined rendered channel');
-      return;
-    }
-    final key = _connectionMediaKey(connection);
-    final mute = !_mutedAllRemoteAudio.contains(key);
-    final succeeded = await _runExOperation(
-      operation: 'muteAllRemoteAudioStreamsEx mute=$mute',
-      connection: connection,
-      action: () => _engine.muteAllRemoteAudioStreamsEx(
-          mute: mute, connection: connection),
-    );
-    if (succeeded && mounted) {
-      setState(() {
-        mute ? _mutedAllRemoteAudio.add(key) : _mutedAllRemoteAudio.remove(key);
-      });
-    }
-  }
-
-  /// Switches the selected connection between broadcaster and audience with
-  /// updateChannelMediaOptionsEx.
-  Future<void> _toggleSelectedClientRole() async {
-    final connection = _selectedConnection();
-    if (connection == null) {
-      _reportExInputError(
-          'updateChannelMediaOptionsEx requires a joined rendered channel');
-      return;
-    }
-    final key = _connectionMediaKey(connection);
-    final toAudience = !_audienceConnections.contains(key);
-    final succeeded = await _runExOperation(
-      operation:
-          'updateChannelMediaOptionsEx clientRoleType=${toAudience ? 'audience' : 'broadcaster'}',
-      connection: connection,
-      action: () => _engine.updateChannelMediaOptionsEx(
-        options: ChannelMediaOptions(
-          clientRoleType: toAudience
-              ? ClientRoleType.clientRoleAudience
-              : ClientRoleType.clientRoleBroadcaster,
-          publishMicrophoneTrack: !toAudience,
-        ),
-        connection: connection,
-      ),
-    );
-    if (succeeded && mounted) {
-      setState(() {
-        toAudience
-            ? _audienceConnections.add(key)
-            : _audienceConnections.remove(key);
+        _audioVolumeIndicationEnabled.add(_connectionMediaKey(connection));
       });
     }
   }
@@ -612,9 +540,11 @@ class _State extends State<JoinMultipleChannel> {
                   child: ElevatedButton(
                     onPressed: _selectedConnection() == null
                         ? null
-                        : _toggleSelectedAudioVolumeIndication,
-                    child: Text(_isSelectedIn(_audioVolumeIndicationEnabled)
-                        ? 'Disable Ex Audio Volume'
+                        : _enableSelectedAudioVolumeIndication,
+                    child: Text(_selectedConnection() != null &&
+                            _audioVolumeIndicationEnabled.contains(
+                                _connectionMediaKey(_selectedConnection()!))
+                        ? 'Ex Audio Volume Enabled'
                         : 'Enable Ex Audio Volume'),
                   ),
                 ),
@@ -627,32 +557,6 @@ class _State extends State<JoinMultipleChannel> {
                     child: Text(_isSelectedLocalAudioMuted()
                         ? 'Unmute Local Audio Ex'
                         : 'Mute Local Audio Ex'),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: _selectedConnection() == null
-                        ? null
-                        : _toggleSelectedAllRemoteAudio,
-                    child: Text(_isSelectedIn(_mutedAllRemoteAudio)
-                        ? 'Unmute All Remote Audio Ex'
-                        : 'Mute All Remote Audio Ex'),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: _selectedConnection() == null
-                        ? null
-                        : _toggleSelectedClientRole,
-                    child: Text(_isSelectedIn(_audienceConnections)
-                        ? 'Switch to Broadcaster'
-                        : 'Switch to Audience'),
                   ),
                 ),
               ],
