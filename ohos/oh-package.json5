@@ -10,6 +10,6 @@
     "@shengwang/rtc-wrapper": "file:./har/AgoraRtcWrapper.har"
   },
   "hooks": {
-    "preInstall": "bash ./preinstall.sh"
+    "preInstall": "node ./preinstall.js"
   }
 }
