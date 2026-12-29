@@ -326,12 +326,7 @@ class _State extends State<VoiceChanger> {
         ),
         Row(
           children: [
-            const Text('AI noise suppression: '),
-            _createDropdownButton<AudioAinsMode>(
-              AudioAinsMode.values,
-              () => _ainsMode,
-              (v) => setState(() => _ainsMode = v!),
-            ),
+            const Text('setAINSMode'),
             Switch(
               value: _ainsEnabled,
               onChanged: (v) async {
@@ -341,6 +336,11 @@ class _State extends State<VoiceChanger> {
               },
             ),
           ],
+        ),
+        _createDropdownButton<AudioAinsMode>(
+          AudioAinsMode.values,
+          () => _ainsMode,
+          (v) => setState(() => _ainsMode = v!),
         ),
       ],
     );
