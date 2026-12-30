@@ -28,7 +28,7 @@ Pod::Spec.new do |s|
     # iris dependencies end
 
     # native dependencies start
-    s.dependency 'AgoraRtcEngine_Special_iOS', '4.5.3.12.LITE'
+    s.dependency 'AgoraAudio_Special_iOS', '4.5.3.12.AIAECNS'
     # native dependencies end
   end
   
