@@ -3539,11 +3539,11 @@ enum LocalVideoEventType {
   @JsonValue(4)
   localVideoEventTypeScreenCaptureSystemInternalError,
 
-  /// @nodoc
+  /// (5): The requested wide-angle or ultra-wide-angle camera is applied. (Android only)
   @JsonValue(5)
   localVideoEventTypeCameraFocalLengthApplied,
 
-  /// @nodoc
+  /// (6): The requested wide-angle or ultra-wide-angle camera cannot be opened, and the SDK falls back to the default camera. (Android only)
   @JsonValue(6)
   localVideoEventTypeCameraFocalLengthFallbackToDefault,
 }
